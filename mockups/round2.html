@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ootb concept mockups, round 2</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c0d12;
+    --panel: #14161e;
+    --panel-2: #1d2030;
+    --line: #2c3044;
+    --text: #eceef6;
+    --muted: #9ba1b6;
+    --accent: #9d8cff;
+    --accent-soft: rgba(157, 140, 255, .28);
+    --ok: #46dcb3;
+    --warn: #ffc56b;
+    --danger: #ff6b7f;
+    --ink: #0b0b12;
+    --spring: cubic-bezier(.3, 1.35, .5, 1);
+    --ease: cubic-bezier(.3, 1, .4, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 96px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+  h3 { font-size: 12px; margin: 0 0 14px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  .lead { color: var(--muted); max-width: 70ch; }
+  .note { display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: 13px; }
+  .nav { margin-bottom: 18px; font-size: 14px; color: var(--muted); }
+
+  .concept { margin-top: 44px; padding: 26px; border-radius: 24px; background: var(--panel); border: 1px solid var(--line); }
+  .concept-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 4px; }
+  .concept-head code { font: 600 22px ui-monospace, Consolas, monospace; color: var(--accent); }
+  .replaces { color: var(--muted); margin-bottom: 22px; }
+  .cols { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); gap: 20px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .col { padding: 20px; border-radius: 18px; border: 1px solid var(--line); min-width: 0; }
+  .col.new { background: linear-gradient(180deg, rgba(157, 140, 255, .07), transparent 60%); }
+  .stage { display: grid; justify-items: center; align-content: center; min-height: 150px; padding: 22px 0 26px; }
+  .stage + .stage { border-top: 1px dashed var(--line); }
+  .stage-title { justify-self: start; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .old-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .old-row label { display: flex; align-items: center; gap: 6px; }
+  .old-caption { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  .old-field { display: grid; gap: 4px; margin-bottom: 14px; }
+  .old-field input { width: 100%; max-width: 240px; }
+  .old-error { color: #ff5a5a; font-size: 13px; }
+  .old-error[hidden] { display: none; }
+  .old-list { display: grid; gap: 6px; margin-bottom: 14px; }
+  .old-list label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .try { margin: 18px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .try li { margin: 2px 0; }
+  .try b { color: var(--text); font-weight: 600; }
+  kbd, .say { font: 12px ui-monospace, Consolas, monospace; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); white-space: nowrap; }
+  .log { margin-top: 18px; padding: 10px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .log span { color: var(--text); }
+  .log.flash { animation: flash .7s ease-out; }
+  @keyframes flash { from { border-color: var(--accent); } to { border-color: var(--line); } }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  dialog { border: 1px solid #555; background: #2b2b2b; color: var(--text); padding: 18px; }
+  dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  dialog menu { display: flex; gap: 8px; justify-content: flex-end; margin: 16px 0 0; padding: 0; }
+  .chip { height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: 500 13px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-checked="true"], .chip[aria-pressed="true"], .chip.primary { background: var(--accent); color: var(--ink); border-color: transparent; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+  /* ---------- When ---------- */
+  .when { width: min(440px, 100%); padding: 16px; border-radius: 20px; background: var(--panel-2); border: 1px solid var(--line); }
+  .when-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .when-rel { color: var(--text); }
+  .when-segs { display: flex; gap: 8px; }
+  .when-seg { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: border-color .15s, background .15s; }
+  .when-seg::before { content: "‹"; color: var(--muted); }
+  .when-seg::after { content: "›"; color: var(--muted); }
+  .when-seg.dragging { border-color: var(--accent); background: var(--accent-soft); }
+  .when-input { width: 100%; height: 44px; margin-top: 10px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 15px system-ui, sans-serif; }
+  .when-input::placeholder { color: var(--muted); }
+  .when-preview { min-height: 22px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .when-preview.ok { color: var(--ok); }
+  .when-preview.bad { color: var(--danger); }
+  .when[data-pick="day"] .when-seg[data-part="day"], .when[data-pick="time"] .when-seg[data-part="time"] { border-color: var(--accent); }
+  .when[data-view="day"] .pick-time, .when[data-view="day"] .pick-fine, .when[data-view="time"] .pick-day { display: none; }
+  .pick { padding-top: 14px; }
+  .cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .cal-title { flex: 1; font-weight: 600; font-size: 14px; }
+  .cal-title::after { content: "▾"; display: inline-block; margin-left: 6px; color: var(--muted); transition: transform .2s var(--ease); }
+  .cal-title[aria-expanded="true"] { border-color: var(--accent); }
+  .cal-title[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .cal-head:has(.cal-title[aria-expanded="true"]) > :not(.cal-title) { visibility: hidden; }
+  .cal-body { display: grid; }
+  .cal-body > * { grid-area: 1 / 1; min-width: 0; }
+  .cal-body > [inert] { visibility: hidden; }
+  .cal-wd, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-wd { margin-bottom: 4px; font-size: 11px; text-align: center; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .cal-day { position: relative; height: 40px; padding: 0; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font: 500 14px system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .cal-day.alt { background: rgba(255, 255, 255, .05); }
+  .cal-day.tagged { padding-top: 10px; }
+  .cal-day small { position: absolute; top: 4px; left: 0; right: 0; font-size: 9px; line-height: 1; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+  .cal-day.today { border-color: var(--muted); }
+  .cal-day:hover { border-color: var(--accent); }
+  .cal-day[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--ink); font-weight: 700; }
+  .cal-day[aria-pressed="true"] small { color: var(--ink); }
+  .cal-jump { display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+  .cal-years { display: flex; gap: 6px; }
+  .cal-years > .chip { flex: 0 0 36px; }
+  .cal-year-list { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .cal-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .cal-jump .chip { padding: 0; font-variant-numeric: tabular-nums; }
+  .cal-months .chip { height: auto; min-height: 44px; }
+  .cal-jump .chip.today:not([aria-pressed="true"]) { border-color: var(--muted); }
+  .track { position: relative; padding: 34px 0 22px; border-radius: 12px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .track-bar { position: relative; height: 44px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(to right, var(--bg) 0 25%, var(--panel) 25% 37.5%, var(--line) 37.5% 75%, var(--panel) 75% 83.333%, var(--bg) 83.333%); }
+  .track-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; opacity: .4; background: repeating-linear-gradient(to right, var(--muted) 0 1px, transparent 1px calc(100% / 24)); }
+  .track-handle { position: absolute; left: var(--p, 0%); top: 30px; width: 4px; height: 52px; margin-left: -2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 2px var(--panel-2); pointer-events: none; transition: left .25s var(--ease); }
+  .track-bubble { position: absolute; top: 0; left: clamp(42px, var(--p, 0%), calc(100% - 42px)); transform: translateX(-50%); padding: 2px 10px; border-radius: 8px; background: var(--accent); color: var(--ink); font-weight: 700; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transition: left .25s var(--ease); }
+  .track.dragging .track-handle, .track.dragging .track-bubble { transition: none; }
+  .track-labels span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .track-labels span:first-child { transform: none; }
+  @media (max-width: 480px) { .track-labels span:nth-child(even) { display: none; } }
+  .pick-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; }
+  .pick-fine { display: flex; gap: 6px; }
+  .pick-gap { flex: 1; }
+
+  /* ---------- Field ---------- */
+  .fields { display: grid; gap: 14px; width: min(440px, 100%); }
+  .field { position: relative; overflow: hidden; padding: 12px 16px; border-radius: 18px; background: var(--panel-2); border: 1px solid var(--line); transition: border-color .2s; }
+  .field:focus-within { border-color: var(--accent); }
+  .field[data-state="good"] { border-color: var(--ok); }
+  .field[data-state="warn"] { border-color: var(--warn); }
+  .field[data-state="bad"] { border-color: var(--danger); }
+  .field label { display: block; font-size: 12px; color: var(--muted); }
+  .field input { width: 100%; padding: 4px 0 8px; border: 0; outline: none; background: none; color: var(--text); font: 600 18px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .field-msg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 28px; font-size: 13.5px; color: var(--muted); }
+  .field[data-state="good"] .field-text { color: var(--ok); }
+  .field[data-state="warn"] .field-text { color: var(--warn); }
+  .field[data-state="bad"] .field-text { color: var(--danger); }
+  .field-fix { height: 28px; padding: 0 12px; border-radius: 9px; border: 0; background: var(--warn); color: var(--ink); font: 600 13px system-ui, sans-serif; cursor: pointer; }
+  .field-fix[hidden] { display: none; }
+  .field-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); transition: width .2s var(--ease), background .2s; }
+  .field[data-state="good"] .field-bar { background: var(--ok); }
+  .field[data-state="bad"] .field-bar { background: var(--danger); }
+
+  /* ---------- Unfold ---------- */
+  .people { display: grid; gap: 8px; width: min(460px, 100%); }
+  .unfold { border-radius: 16px; border: 1px solid var(--line); background: var(--panel-2); transition: border-color .2s, background .2s; }
+  .unfold.open { border-color: var(--accent); background: var(--bg); }
+  .unfold-trigger { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 16px; border: 0; border-radius: 16px; background: none; color: var(--text); font: 600 15px system-ui, sans-serif; text-align: left; cursor: pointer; }
+  .unfold-sum { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 14px; }
+  .unfold-chev { color: var(--muted); transition: transform .25s var(--spring); }
+  .unfold.open .unfold-chev { transform: rotate(90deg); }
+  .unfold-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease); }
+  .open > .unfold-panel { grid-template-rows: 1fr; }
+  .unfold-inner { overflow: hidden; min-height: 0; }
+  .unfold-body { display: grid; gap: 12px; padding: 2px 16px 16px; }
+  .unfold-body .cap { font-size: 13px; color: var(--muted); }
+  .unfold-body input { width: 100%; height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: 15px system-ui, sans-serif; }
+  .explain { width: min(460px, 100%); font-size: 16px; }
+  .term { padding: 0 2px; border: 0; border-bottom: 2px dotted var(--accent); background: none; color: var(--text); font: inherit; cursor: pointer; }
+  .explain.open .term { color: var(--accent); }
+  .explain-text { margin-top: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--accent); background: var(--bg); font-size: 14px; color: var(--muted); }
+
+  /* ---------- Switch ---------- */
+  .switches { display: grid; gap: 26px; width: min(480px, 100%); }
+  .switch-title { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .switch-track { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 5px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel-2); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .switch-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 13px; background: var(--bg); border: 1px solid var(--line); pointer-events: none; transition: transform .3s var(--spring), background .2s, border-color .2s; }
+  .switch.on .switch-thumb { transform: translateX(100%); background: var(--accent); border-color: transparent; }
+  .switch-side { position: relative; display: grid; gap: 1px; padding: 9px 14px; color: var(--muted); transition: color .2s; }
+  .switch-side b { font-size: 15px; }
+  .switch-side small { font-size: 12.5px; }
+  .switch:not(.on) .switch-side[data-side="off"] { color: var(--text); }
+  .switch.on .switch-side[data-side="on"] { color: var(--ink); }
+  .switch-for { padding-top: 10px; }
+  .switch-for .cap { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .switch-status { min-height: 22px; margin-top: 8px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Amount ---------- */
+  .amounts { display: grid; gap: 22px; width: min(320px, 100%); }
+  .amount { display: grid; gap: 6px; }
+  .amount label { font-size: 13px; color: var(--muted); }
+  .amount input { width: 100%; height: 60px; padding: 0 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: 600 26px system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: ew-resize; touch-action: pan-y; transition: border-color .15s, background .15s; }
+  .amount input:focus { cursor: text; border-color: var(--accent); }
+  .amount.scrubbing input { border-color: var(--accent); background: var(--accent-soft); }
+  .amount-hint { min-height: 20px; font-size: 13px; color: var(--muted); }
+  .amount-hint.ok { color: var(--ok); }
+  body.scrubbing { user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+
+  /* ---------- Order ---------- */
+  .order { display: grid; gap: 6px; width: min(440px, 100%); margin: 0; padding: 0; list-style: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .order-item { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 600; cursor: grab; transition: transform .26s var(--spring), border-color .15s, background .15s, opacity .2s, box-shadow .15s; }
+  .order-item:nth-child(n+4) { opacity: .62; }
+  .order-item:nth-child(3) { margin-bottom: 30px; }
+  .order-item:nth-child(3)::after { content: "↑ top 3 show on your dashboard"; position: absolute; left: 0; right: 0; top: calc(100% + 8px); padding-top: 4px; border-top: 1px dashed var(--accent); font-size: 12px; font-weight: 500; color: var(--accent); pointer-events: none; }
+  .order-rank { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .order-item:nth-child(-n+3) .order-rank { background: var(--accent); color: var(--ink); border-color: transparent; }
+  .order-grip { margin-left: auto; color: var(--muted); letter-spacing: 2px; }
+  .order-item.dragging { z-index: 2; cursor: grabbing; border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="nav"><a href="index.html">Round 1: Action, Level, OneOf, AnyOf</a> &nbsp;·&nbsp; Round 2 (this page)</p>
+  <h1>ootb concept mockups, round 2</h1>
+  <p class="lead">Six more ideas, covering what round 1 left out: giving a value, turning something on or off, showing more content, and ordering things. Today's control is on the left, the ootb idea on the right.</p>
+  <span class="note">Throwaway mockup for judging the ideas. The look is a placeholder; the behaviour is what to evaluate.</span>
+
+  <!-- ================= WHEN ================= -->
+  <section class="concept" id="concept-when">
+    <div class="concept-head"><h2>5.</h2><code>When</code></div>
+    <p class="replaces">Replaces the date picker and the time picker.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">Two boxes, each with its own popup:</p>
+        <div class="old-row"><label>Date <input type="date" id="old-date"></label></div>
+        <div class="old-row"><label>Time <input type="time" id="old-time"></label></div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <div class="when" id="when">
+            <div class="when-top"><span>Meeting starts</span><span class="when-rel"></span></div>
+            <div class="when-segs">
+              <div class="when-seg" data-part="day" role="spinbutton" tabindex="0" aria-label="Day"><span></span></div>
+              <div class="when-seg" data-part="time" role="spinbutton" tabindex="0" aria-label="Time"><span></span></div>
+            </div>
+            <div class="when-panel unfold-panel" inert><div class="unfold-inner"><div class="pick">
+              <div class="pick-day">
+                <div class="cal-head">
+                  <button type="button" class="chip" data-act="month-prev" aria-label="Previous month">‹</button>
+                  <button type="button" class="chip cal-title" data-act="jump" aria-expanded="false" title="Change month or year"></button>
+                  <button type="button" class="chip" data-act="month-next" aria-label="Next month">›</button>
+                </div>
+                <div class="cal-body">
+                  <div class="cal-weeks">
+                    <div class="cal-wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                    <div class="cal-grid" role="group" aria-label="Days"></div>
+                  </div>
+                  <div class="cal-jump" inert>
+                    <div class="cal-years">
+                      <button type="button" class="chip" data-act="years-prev" aria-label="Earlier years">‹</button>
+                      <div class="cal-year-list" role="group" aria-label="Year"></div>
+                      <button type="button" class="chip" data-act="years-next" aria-label="Later years">›</button>
+                    </div>
+                    <div class="cal-months" role="group" aria-label="Month"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pick-time">
+                <div class="track" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="1439">
+                  <span class="track-bubble" aria-hidden="true"></span>
+                  <div class="track-bar"></div>
+                  <span class="track-handle"></span>
+                  <div class="track-labels" aria-hidden="true"><span style="left:0">12 AM</span><span style="left:12.5%">3 AM</span><span style="left:25%">6 AM</span><span style="left:37.5%">9 AM</span><span style="left:50%">Noon</span><span style="left:62.5%">3 PM</span><span style="left:75%">6 PM</span><span style="left:87.5%">9 PM</span></div>
+                </div>
+              </div>
+              <div class="pick-foot">
+                <span class="pick-fine"><button type="button" class="chip" data-act="minus" aria-label="5 minutes earlier">−5 min</button><button type="button" class="chip" data-act="plus" aria-label="5 minutes later">+5 min</button></span>
+                <span class="pick-gap"></span>
+                <button type="button" class="chip" data-act="now"></button>
+                <button type="button" class="chip" data-act="close">Close</button>
+              </div>
+            </div></div></div>
+            <input class="when-input" id="when-input" type="text" aria-label="Type a date or time" placeholder="or type it: tomorrow 3pm, next fri, in 2 weeks" autocomplete="off" spellcheck="false">
+            <p class="when-preview" aria-live="polite"></p>
+          </div>
+        </div>
+        <ul class="try">
+          <li><b>Type</b> in the box: <span class="say">tomorrow 3pm</span> <span class="say">next fri</span> <span class="say">in 2 weeks</span> <span class="say">25 dec 9:30</span> <span class="say">tonight</span>. It shows what it understood before anything is saved; <kbd>Enter</kbd> saves it.</li>
+          <li><b>Drag</b> the day or the time sideways to nudge it.</li>
+          <li><b>Click</b> the day to see the next six weeks, starting from this week. Click the month name to jump to any month or year.</li>
+          <li><b>Click</b> the time to see the whole day as one bar; the lighter stretch is working hours, 9 AM to 6 PM. Drag along it (it snaps to 15 minutes), or use the 5 minute buttons for an exact time.</li>
+          <li>Keyboard: focus the day or the time, <kbd>↑</kbd> <kbd>↓</kbd> change it, <kbd>PgUp</kbd> <kbd>PgDn</kbd> jump a week or an hour, <kbd>Enter</kbd> opens the picker, <kbd>Esc</kbd> closes it. Inside the calendar the arrow keys move between days.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-when">Last result: <span>nothing yet</span></p>
+  </section>
+
+  <!-- ================= FIELD ================= -->
+  <section class="concept" id="concept-field">
+    <div class="concept-head"><h2>6.</h2><code>Field</code></div>
+    <p class="replaces">Replaces the text box, its label and its error message.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">Silent while you type, then a red error when you leave:</p>
+        <div class="old-field"><label for="old-email">Email</label><input id="old-email" type="text"><p class="old-error" id="old-email-err" hidden>Invalid email address.</p></div>
+        <div class="old-field"><label for="old-card">Card number</label><input id="old-card" type="text"><p class="old-error" id="old-card-err" hidden>Invalid card number.</p></div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <div class="fields">
+            <div class="field" id="field-email" data-state="empty">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="f-email-msg">
+              <div class="field-msg"><span class="field-text" id="f-email-msg" aria-live="polite"></span><button type="button" class="field-fix" hidden></button></div>
+            </div>
+            <div class="field" id="field-card" data-state="empty">
+              <label for="f-card">Card number</label>
+              <input id="f-card" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="f-card-msg">
+              <div class="field-msg"><span class="field-text" id="f-card-msg" aria-live="polite"></span><button type="button" class="field-fix" hidden></button></div>
+              <span class="field-bar"></span>
+            </div>
+          </div>
+        </div>
+        <ul class="try">
+          <li>Email: type <span class="say">priya@gmial.com</span>. It spots the typo and offers a one-tap fix (<kbd>Enter</kbd> also applies it). Try <span class="say">priya@gmail,com</span> too.</li>
+          <li>While you are still typing it guides you instead of showing an error.</li>
+          <li>Card: type <span class="say">4242424242424242</span>. It groups the digits, counts them, and checks the number. Change the last digit to see it catch a typo.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-field">Last result: <span>nothing yet</span></p>
+  </section>
+
+  <!-- ================= UNFOLD ================= -->
+  <section class="concept" id="concept-unfold">
+    <div class="concept-head"><h2>7.</h2><code>Unfold</code></div>
+    <p class="replaces">Replaces the dialog, the popover and the tooltip.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">A dialog covers the page you were working on:</p>
+        <div class="old-row"><button type="button" id="old-invite">Invite someone</button></div>
+        <p class="old-caption">A tooltip disappears when you move away:</p>
+        <div class="old-row"><span>Your plan includes 5 <abbr title="A seat is one person who can sign in.">seats</abbr>.</span></div>
+        <dialog id="old-dialog">
+          <p><label>Email <input type="text" id="old-invite-email"></label></p>
+          <menu><button type="button" id="old-cancel">Cancel</button><button type="button" id="old-send">Send invite</button></menu>
+        </dialog>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <p class="stage-title">Edit and add in place</p>
+          <div class="people" id="people"></div>
+        </div>
+        <div class="stage">
+          <p class="stage-title">Explanation that stays until you close it</p>
+          <div class="explain" id="explain">
+            <p>Your plan includes 5 <button type="button" class="term" aria-expanded="false">seats</button> and 20 GB of storage.</p>
+            <div class="unfold-panel" inert><div class="unfold-inner"><p class="explain-text">A seat is one person who can sign in. Priya, Marcus and Aiko are using 3 of your 5.</p></div></div>
+          </div>
+        </div>
+        <ul class="try">
+          <li><b>Click a person</b>: the row itself opens into its settings. The rest of the page moves down and stays usable.</li>
+          <li><b>Click Invite someone</b>: the button grows into the form, and reports the result when it closes.</li>
+          <li><b>Click "seats"</b>: the explanation opens in the text and stays there.</li>
+          <li>Keyboard: <kbd>Enter</kbd> opens, <kbd>Esc</kbd> closes and returns to where you were.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-unfold">Last result: <span>nothing yet</span></p>
+  </section>
+
+
+  <!-- ================= SWITCH ================= -->
+  <section class="concept" id="concept-switch">
+    <div class="concept-head"><h2>8.</h2><code>Switch</code></div>
+    <p class="replaces">Replaces the toggle.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">You have to guess what "on" does, and remember to turn it off again:</p>
+        <div class="old-row"><label><input type="checkbox" id="old-dnd"> Do not disturb</label></div>
+        <div class="old-row"><label><input type="checkbox" id="old-share"> Link sharing</label></div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <div class="switches">
+            <div class="switch" id="switch-dnd"></div>
+            <div class="switch" id="switch-share"></div>
+          </div>
+        </div>
+        <ul class="try">
+          <li>Both outcomes are written on the control. <b>Click the side you want.</b></li>
+          <li>Once it is on, choose <b>how long it stays on</b>. Pick <b>30 seconds</b> and watch it turn itself off.</li>
+          <li>Keyboard: <kbd>Space</kbd> flips it, <kbd>Tab</kbd> reaches the durations.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-switch">Last result: <span>nothing yet</span></p>
+  </section>
+
+  <!-- ================= AMOUNT ================= -->
+  <section class="concept" id="concept-amount">
+    <div class="concept-head"><h2>9.</h2><code>Amount</code></div>
+    <p class="replaces">Replaces the number box, the stepper and the slider.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">Tiny arrows, and only plain numbers allowed:</p>
+        <div class="old-field"><label for="old-budget">Monthly budget</label><input id="old-budget" type="number" value="1200" step="10"></div>
+        <div class="old-field"><label for="old-length">Meeting length (minutes)</label><input id="old-length" type="number" value="45" step="5"></div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <div class="amounts">
+            <div class="amount" id="amount-budget">
+              <label for="a-budget">Monthly budget</label>
+              <input id="a-budget" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="a-budget-hint">
+              <span class="amount-hint" id="a-budget-hint" aria-live="polite"></span>
+            </div>
+            <div class="amount" id="amount-length">
+              <label for="a-length">Meeting length</label>
+              <input id="a-length" type="text" autocomplete="off" spellcheck="false" aria-describedby="a-length-hint">
+              <span class="amount-hint" id="a-length-hint" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+        <ul class="try">
+          <li><b>Drag the number</b> sideways to change it. Hold <kbd>Shift</kbd> to go ten times faster.</li>
+          <li><b>Click</b> it and type a sum: <span class="say">450*3</span> <span class="say">+10%</span> <span class="say">-50</span>. It shows the answer before you press <kbd>Enter</kbd>.</li>
+          <li>Meeting length understands <span class="say">1.5h</span> <span class="say">2h 30m</span> <span class="say">90</span> <span class="say">+15</span>.</li>
+          <li>Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> step the value, <kbd>Esc</kbd> puts back the old one.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-amount">Last result: <span>nothing yet</span></p>
+  </section>
+
+  <!-- ================= ORDER ================= -->
+  <section class="concept" id="concept-order">
+    <div class="concept-head"><h2>10.</h2><code>Order</code></div>
+    <p class="replaces">Replaces priority dropdowns and up/down arrow buttons.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">A number per row; nothing stops two rows being "1":</p>
+        <div class="old-list" id="old-order"></div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <p class="stage-title">What matters most in a laptop?</p>
+          <ol class="order" id="order" aria-label="Priorities, most important first"></ol>
+        </div>
+        <ul class="try">
+          <li><b>Drag</b> a row up or down. The numbers follow, so two rows can never share a rank.</li>
+          <li>The dashed line is part of the control: it shows which rows make the cut.</li>
+          <li>Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> move between rows, <kbd>Shift</kbd> + <kbd>↑</kbd> <kbd>↓</kbd> moves the row, or press <kbd>1</kbd> to <kbd>5</kbd> to send it straight to that rank.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-order">Last result: <span>nothing yet</span></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  function log(id, msg) {
+    const el = document.getElementById(id);
+    $('span', el).textContent = msg;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+
+  /* ================= date helpers ================= */
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dayDiff = (a, b) => Math.round((day0(a) - day0(b)) / 864e5);
+  function fmtTime(d) {
+    const h = d.getHours();
+    return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  }
+  function fmtDay(d) {
+    const year = d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : '';
+    return `${WD[d.getDay()].slice(0, 3)} ${d.getDate()} ${MO[d.getMonth()].slice(0, 3)}${year}`;
+  }
+  const fmtFull = d => `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}, ${fmtTime(d)}`;
+  function fmtRel(d) {
+    const n = dayDiff(d, new Date());
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n > 0 ? `in ${n} days` : `${-n} days ago`;
+  }
+
+  /* ================= When: reading typed dates ================= */
+  function parseWhen(text, current) {
+    const raw = text.trim();
+    if (!raw) return null;
+    let s = ' ' + raw.toLowerCase().replace(/,/g, ' ') + ' ';
+    const now = new Date(), today = day0(now);
+    let date = null, mins = null, bad = false;
+    const take = (re, fn) => {
+      const m = re.exec(s);
+      if (!m) return false;
+      s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length);
+      fn(m);
+      return true;
+    };
+    const plus = n => new Date(today.getFullYear(), today.getMonth(), today.getDate() + n);
+    const monthDay = (dayNum, name, year) => {
+      const mo = MO.findIndex(x => x.toLowerCase().startsWith(name));
+      let d = new Date(year ? +year : today.getFullYear(), mo, dayNum);
+      if (d.getMonth() !== mo) { bad = true; return; }
+      if (!year && d < today) d = new Date(today.getFullYear() + 1, mo, dayNum);
+      date = d;
+    };
+
+    take(/\bin\s+(\d+|an?)\s*(minutes?|mins?|hours?|hrs?|days?|weeks?|months?)\b/, m => {
+      const n = /^an?$/.test(m[1]) ? 1 : +m[1], u = m[2];
+      if (u.startsWith('mi') || u.startsWith('h')) {
+        const t = new Date(now.getTime() + n * (u.startsWith('mi') ? 6e4 : 36e5));
+        date = day0(t);
+        mins = t.getHours() * 60 + t.getMinutes();
+      } else if (u.startsWith('d')) date = plus(n);
+      else if (u.startsWith('w')) date = plus(n * 7);
+      else date = new Date(today.getFullYear(), today.getMonth() + n, today.getDate());
+    });
+
+    take(/\b(noon|midday)\b/, () => { mins = 720; }) ||
+    take(/\bmidnight\b/, () => { mins = 0; }) ||
+    take(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/, m => {
+      const h = +m[1], mm = +(m[2] || 0);
+      if (h < 1 || h > 12 || mm > 59) bad = true;
+      else mins = (h % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + mm;
+    }) ||
+    take(/\b(\d{1,2}):(\d{2})\b/, m => {
+      const h = +m[1], mm = +m[2];
+      if (h > 23 || mm > 59) bad = true; else mins = h * 60 + mm;
+    }) ||
+    take(/\bat\s+(\d{1,2})\b/, m => {
+      let h = +m[1];
+      if (h > 23) { bad = true; return; }
+      if (h >= 1 && h <= 7) h += 12;
+      mins = h * 60;
+    });
+
+    const MON = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+    take(/\btonight\b/, () => { date = today; if (mins === null) mins = 20 * 60; }) ||
+    take(/\btoday\b/, () => { date = today; }) ||
+    take(/\b(tomorrow|tmrw|tmr)\b/, () => { date = plus(1); }) ||
+    take(/\bnext\s+week\b/, () => { date = plus(7); }) ||
+    take(/\bnext\s+month\b/, () => { date = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate()); }) ||
+    take(/\b(next\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tues|tue|wed|thurs|thur|thu|fri|sat)\b/, m => {
+      const wd = WD.findIndex(x => x.toLowerCase().startsWith(m[2].slice(0, 3)));
+      if (m[1]) {
+        const monday = plus(-((today.getDay() + 6) % 7));
+        date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7 + (wd + 6) % 7);
+      } else date = plus(((wd - today.getDay() + 7) % 7) || 7);
+    }) ||
+    take(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MON}(?:\\s+(\\d{4}))?\\b`), m => monthDay(+m[1], m[2], m[3])) ||
+    take(new RegExp(`\\b${MON}\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+(\\d{4}))?\\b`), m => monthDay(+m[2], m[1], m[3]));
+
+    const rest = s.replace(/\b(at|on|the|this|by|for|of)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (bad) return { error: 'That date or time does not exist.', hard: true };
+    if (rest) return { error: `No match yet for "${rest}".` };
+    if (date === null && mins === null) return { error: 'Keep typing…' };
+    const base = date || day0(current);
+    const m = mins === null ? current.getHours() * 60 + current.getMinutes() : mins;
+    return { date: new Date(base.getFullYear(), base.getMonth(), base.getDate(), Math.floor(m / 60), m % 60) };
+  }
+
+  function setupWhen(root, cfg) {
+    const segs = { day: $('[data-part="day"]', root), time: $('[data-part="time"]', root) };
+    const rel = $('.when-rel', root), input = $('.when-input', root), preview = $('.when-preview', root);
+    let value = cfg.initial, parsed = null;
+
+    function render() {
+      $('span', segs.day).textContent = fmtDay(value);
+      $('span', segs.time).textContent = fmtTime(value);
+      segs.day.setAttribute('aria-valuetext', `${WD[value.getDay()]} ${value.getDate()} ${MO[value.getMonth()]}`);
+      segs.time.setAttribute('aria-valuetext', fmtTime(value));
+      rel.textContent = fmtRel(value);
+      renderPick();
+    }
+    function shifted(from, part, n) {
+      const d = new Date(from);
+      if (part === 'day') d.setDate(d.getDate() + n);
+      else {
+        const cur = Math.round((d.getHours() * 60 + d.getMinutes()) / 15) * 15;
+        const m = (((cur + n * 15) % 1440) + 1440) % 1440;
+        d.setHours(Math.floor(m / 60), m % 60, 0, 0);
+      }
+      return d;
+    }
+    const announce = () => log(cfg.log, `${cfg.name}: ${fmtFull(value)}`);
+
+    for (const [part, seg] of Object.entries(segs)) {
+      let drag = null;
+      seg.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        seg.setPointerCapture(e.pointerId);
+        drag = { id: e.pointerId, x: e.pageX, base: new Date(value), steps: 0 };
+      });
+      seg.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (Math.abs(e.pageX - drag.x) > 4) drag.moved = true;
+        const steps = Math.round((e.pageX - drag.x) / 26);
+        if (steps === drag.steps) return;
+        drag.steps = steps;
+        seg.classList.add('dragging');
+        value = shifted(drag.base, part, steps);
+        render();
+      });
+      const end = e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag; drag = null;
+        seg.classList.remove('dragging');
+        if (e.type === 'pointercancel') { value = d.base; render(); }
+        else if (d.steps) announce();
+        else if (!d.moved) setMode(mode === part ? null : part);
+      };
+      seg.addEventListener('pointerup', end);
+      seg.addEventListener('pointercancel', end);
+      seg.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!e.repeat) setMode(mode === part ? null : part);
+          return;
+        }
+        const big = part === 'day' ? 7 : 4;
+        const n = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: big, PageDown: -big }[e.key];
+        if (!n) return;
+        e.preventDefault();
+        value = shifted(value, part, n);
+        render();
+        announce();
+      });
+    }
+
+    /* ----- picker panel: six rolling weeks for the day, one whole-day bar for the time ----- */
+    const panel = $('.when-panel', root), grid = $('.cal-grid', root), title = $('.cal-title', root);
+    const weeks = $('.cal-weeks', root), jump = $('.cal-jump', root);
+    const track = $('.track', root), bar = $('.track-bar', root), bubble = $('.track-bubble', root), nowBtn = $('[data-act="now"]', root);
+    const SHOWN = 42, YEARS = 5;
+    const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const weekOf = d => addDays(d, -((d.getDay() + 6) % 7));
+    const monthView = (y, m) => weekOf(new Date(y, m, 1));
+    const daysIn = d => new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    const offset = d => dayDiff(d, viewStart);
+    const inView = d => offset(d) >= 0 && offset(d) < SHOWN;
+    // the first row always ends inside the month the view is named after
+    const labelDate = () => addDays(viewStart, 6);
+    let mode = null, shownDay = null, jumpOpen = false, yearBase = 0, trackDrag = null;
+    let viewStart = homeView(value);
+
+    const mkChip = (key, v) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.dataset[key] = v;
+      return b;
+    };
+    const yearChips = Array.from({ length: YEARS }, () => $('.cal-year-list', root).appendChild(mkChip('year', '')));
+    const monthChips = MO.map((name, m) => {
+      const b = $('.cal-months', root).appendChild(mkChip('month', m));
+      b.textContent = name.slice(0, 3);
+      b.setAttribute('aria-label', name);
+      return b;
+    });
+
+    // near dates open on this week so the coming weeks are in sight; anything else opens on its own month
+    function homeView(d) {
+      const thisWeek = weekOf(new Date()), n = dayDiff(d, thisWeek);
+      return n >= 0 && n < SHOWN ? thisWeek : monthView(d.getFullYear(), d.getMonth());
+    }
+    function withMonth(d, year, month) {
+      const out = new Date(year, month, 1, d.getHours(), d.getMinutes());
+      out.setDate(Math.min(d.getDate(), daysIn(out)));
+      return out;
+    }
+    function buildGrid() {
+      const today = new Date();
+      grid.textContent = '';
+      for (let i = 0; i < SHOWN; i++) {
+        const d = addDays(viewStart, i), b = document.createElement('button');
+        b.type = 'button';
+        b.className = `cal-day${d.getMonth() % 2 ? ' alt' : ''}`;
+        b.dataset.i = i;
+        b.setAttribute('aria-label', `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`);
+        if (dayDiff(d, today) === 0) { b.classList.add('today'); b.setAttribute('aria-current', 'date'); }
+        if (i === 0 || d.getDate() === 1) {
+          const tag = document.createElement('small');
+          tag.textContent = MO[d.getMonth()].slice(0, 3);
+          b.classList.add('tagged');
+          b.append(tag);
+        }
+        b.append(d.getDate());
+        grid.append(b);
+      }
+    }
+    function paintGrid() {
+      const sel = offset(value), tab = sel >= 0 && sel < SHOWN ? sel : 0;
+      [...grid.children].forEach((b, i) => {
+        b.setAttribute('aria-pressed', i === sel);
+        b.tabIndex = i === tab ? 0 : -1;
+      });
+    }
+    function paintJump() {
+      const lm = labelDate(), y = lm.getFullYear(), now = new Date();
+      title.textContent = `${MO[lm.getMonth()]} ${y}`;
+      title.setAttribute('aria-expanded', jumpOpen);
+      weeks.inert = jumpOpen;
+      jump.inert = !jumpOpen;
+      yearChips.forEach((b, i) => {
+        b.textContent = b.dataset.year = yearBase + i;
+        b.setAttribute('aria-pressed', yearBase + i === y);
+        b.classList.toggle('today', yearBase + i === now.getFullYear());
+      });
+      monthChips.forEach((b, m) => {
+        b.setAttribute('aria-pressed', m === lm.getMonth());
+        b.classList.toggle('today', y === now.getFullYear() && m === now.getMonth());
+      });
+    }
+    function setView(start) {
+      viewStart = start;
+      const y = labelDate().getFullYear();
+      if (y < yearBase || y >= yearBase + YEARS) yearBase = y - 1;
+      buildGrid();
+      paintGrid();
+      paintJump();
+    }
+    function focusDay(d) {
+      for (const b of grid.children) b.tabIndex = -1;
+      const b = grid.children[offset(d)];
+      b.tabIndex = 0;
+      b.focus();
+    }
+    function renderPick() {
+      if (mode === 'day') {
+        if (dayDiff(value, shownDay) !== 0 && !inView(value)) setView(homeView(value));
+        shownDay = value;
+        paintGrid();
+      } else if (mode === 'time') {
+        const mins = value.getHours() * 60 + value.getMinutes();
+        track.style.setProperty('--p', `${mins / 14.4}%`);
+        bubble.textContent = fmtTime(value);
+        track.setAttribute('aria-valuenow', mins);
+        track.setAttribute('aria-valuetext', fmtTime(value));
+      }
+    }
+    function setMode(m) {
+      mode = m;
+      root.classList.toggle('open', !!m);
+      root.dataset.pick = m || '';
+      panel.inert = !m;
+      if (!m) return;
+      root.dataset.view = m;
+      nowBtn.textContent = m === 'day' ? 'Today' : 'Now';
+      if (m === 'day') {
+        jumpOpen = false;
+        shownDay = value;
+        setView(homeView(value));
+      }
+      renderPick();
+    }
+
+    grid.addEventListener('keydown', e => {
+      const b = e.target.closest('.cal-day');
+      if (!b) return;
+      const cur = addDays(viewStart, +b.dataset.i);
+      const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      const page = { PageUp: -1, PageDown: 1 }[e.key];
+      if (!n && !page) return;
+      e.preventDefault();
+      const to = n ? addDays(cur, n) : withMonth(cur, cur.getFullYear(), cur.getMonth() + page);
+      if (!inView(to)) setView(n ? addDays(viewStart, n < 0 ? -7 : 7) : monthView(to.getFullYear(), to.getMonth()));
+      focusDay(to);
+    });
+
+    function setMins(m) {
+      const d = new Date(value);
+      d.setHours(Math.floor(m / 60), m % 60, 0, 0);
+      if (+d === +value) return false;
+      value = d;
+      render();
+      return true;
+    }
+    // moves onto the next multiple of the step and stops at the ends of the day
+    function stepMins(n) {
+      const cur = value.getHours() * 60 + value.getMinutes(), s = Math.abs(n);
+      const next = n > 0 ? (Math.floor(cur / s) + 1) * s : (Math.ceil(cur / s) - 1) * s;
+      return next >= 0 && next < 1440 && setMins(next);
+    }
+    function trackMins(e) {
+      const b = bar.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+      return Math.min(1425, Math.round(f * 96) * 15);
+    }
+    track.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      track.setPointerCapture(e.pointerId);
+      trackDrag = { id: e.pointerId, before: +value };
+      setMins(trackMins(e));
+    });
+    track.addEventListener('pointermove', e => {
+      if (!trackDrag || e.pointerId !== trackDrag.id) return;
+      track.classList.add('dragging');
+      setMins(trackMins(e));
+    });
+    const trackEnd = e => {
+      if (!trackDrag || e.pointerId !== trackDrag.id) return;
+      const d = trackDrag; trackDrag = null;
+      track.classList.remove('dragging');
+      if (e.type === 'pointercancel') { value = new Date(d.before); render(); }
+      else if (+value !== d.before) announce();
+    };
+    track.addEventListener('pointerup', trackEnd);
+    track.addEventListener('pointercancel', trackEnd);
+    track.addEventListener('keydown', e => {
+      const n = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 60, PageDown: -60 }[e.key];
+      const moved = n ? stepMins(n) : e.key === 'Home' ? setMins(0) : e.key === 'End' ? setMins(1425) : null;
+      if (moved === null) return;
+      e.preventDefault();
+      if (moved) announce();
+    });
+
+    $('.pick', root).addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const lm = labelDate(), y = lm.getFullYear(), m = lm.getMonth(), act = b.dataset.act;
+      const before = +value, t = new Date();
+      if (b.dataset.i) {
+        const d = addDays(viewStart, +b.dataset.i);
+        value = new Date(d.getFullYear(), d.getMonth(), d.getDate(), value.getHours(), value.getMinutes());
+      } else if (b.dataset.year) setView(monthView(+b.dataset.year, m));
+      else if (b.dataset.month) {
+        jumpOpen = false;
+        setView(monthView(y, +b.dataset.month));
+        focusDay(new Date(y, +b.dataset.month, 1));
+      } else if (act === 'month-prev') setView(viewStart > monthView(y, m) ? monthView(y, m) : monthView(y, m - 1));
+      else if (act === 'month-next') setView(monthView(y, m + 1));
+      else if (act === 'jump') { jumpOpen = !jumpOpen; yearBase = y - 1; paintJump(); }
+      else if (act === 'years-prev' || act === 'years-next') { yearBase += act === 'years-next' ? YEARS : -YEARS; paintJump(); }
+      else if (act === 'minus' || act === 'plus') stepMins(act === 'plus' ? 5 : -5);
+      else if (act === 'close') { const part = mode; setMode(null); segs[part].focus(); }
+      else if (act === 'now' && mode === 'day') {
+        value = new Date(t.getFullYear(), t.getMonth(), t.getDate(), value.getHours(), value.getMinutes());
+        jumpOpen = false;
+        setView(homeView(value));
+      } else if (act === 'now') value = new Date(value.getFullYear(), value.getMonth(), value.getDate(), t.getHours(), Math.floor(t.getMinutes() / 5) * 5);
+      if (+value === before) return;
+      render();
+      announce();
+    });
+    root.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !mode || e.target === input) return;
+      if (mode === 'day' && jumpOpen) { jumpOpen = false; paintJump(); title.focus(); return; }
+      const part = mode;
+      setMode(null);
+      segs[part].focus();
+    });
+
+    function showPreview() {
+      parsed = parseWhen(input.value, value);
+      preview.classList.toggle('ok', !!parsed?.date);
+      preview.classList.toggle('bad', !!parsed?.hard);
+      preview.textContent = !parsed ? '' : parsed.date ? `${fmtFull(parsed.date)} (${fmtRel(parsed.date)}). Press Enter to save.` : parsed.error;
+    }
+    input.addEventListener('input', showPreview);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        showPreview();
+        if (!parsed?.date) return;
+        value = parsed.date;
+        input.value = '';
+        showPreview();
+        render();
+        announce();
+      } else if (e.key === 'Escape') {
+        input.value = '';
+        showPreview();
+      }
+    });
+    render();
+  }
+
+  /* ================= Field ================= */
+  function setupField(root, cfg) {
+    const input = $('input', root), msg = $('.field-text', root), fix = $('.field-fix', root), bar = $('.field-bar', root);
+    let pending = null;
+
+    function update(note) {
+      const r = cfg.check(input.value);
+      root.dataset.state = r.state;
+      msg.textContent = note ? `${note} ${r.text}` : r.text;
+      pending = r.fix || null;
+      fix.hidden = !pending;
+      if (pending) fix.textContent = pending.label;
+      if (bar) bar.style.width = (r.progress || 0) * 100 + '%';
+      return r;
+    }
+    function applyFix() {
+      if (!pending) return;
+      input.value = pending.value;
+      update();
+      input.focus();
+      log(cfg.log, `${cfg.name}: fixed to ${input.value}`);
+    }
+    input.addEventListener('input', () => {
+      const f = cfg.format(input.value, input.selectionStart ?? input.value.length);
+      if (f.value !== input.value) {
+        input.value = f.value;
+        input.setSelectionRange(f.caret, f.caret);
+      }
+      update(f.note);
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && pending) { e.preventDefault(); applyFix(); }
+    });
+    input.addEventListener('blur', e => {
+      if (e.relatedTarget === fix || !input.value) return;
+      const r = update();
+      log(cfg.log, `${cfg.name}: ${r.state === 'good' ? 'accepted' : 'not finished yet'} (${input.value})`);
+    });
+    fix.addEventListener('click', applyFix);
+    update();
+  }
+
+  const DOMAIN_TYPOS = {
+    'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cmo': 'gmail.com',
+    'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com',
+    'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com',
+  };
+  function checkEmail(v) {
+    if (!v) return { state: 'empty', text: 'Your receipt will be sent here.' };
+    if (v.includes(',')) {
+      const fixed = v.replace(/,/g, '.');
+      return { state: 'warn', text: 'Email addresses use a full stop, not a comma.', fix: { label: `Use ${fixed}`, value: fixed } };
+    }
+    const at = v.indexOf('@');
+    if (at < 0) return { state: 'progress', text: 'Keep going: next comes an @.' };
+    if (at === 0) return { state: 'bad', text: 'Something is missing before the @.' };
+    if (v.indexOf('@', at + 1) >= 0) return { state: 'bad', text: 'There should be only one @.' };
+    const local = v.slice(0, at), domain = v.slice(at + 1).toLowerCase();
+    if (!domain) return { state: 'progress', text: 'Now the part after the @, such as gmail.com.' };
+    if (DOMAIN_TYPOS[domain]) {
+      const fixed = `${local}@${DOMAIN_TYPOS[domain]}`;
+      return { state: 'warn', text: `Did you mean ${DOMAIN_TYPOS[domain]}?`, fix: { label: `Use ${fixed}`, value: fixed } };
+    }
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(domain)) return { state: 'progress', text: 'Finish the ending, such as .com.' };
+    return { state: 'good', text: `✓ Your receipt will go to ${v}.` };
+  }
+  function formatEmail(v, pos) {
+    const value = v.replace(/\s/g, '');
+    return { value, caret: pos - (v.slice(0, pos).match(/\s/g) || []).length, note: value !== v ? 'Spaces removed.' : '' };
+  }
+
+  function luhn(digits) {
+    let sum = 0;
+    for (let i = 0; i < digits.length; i++) {
+      let n = +digits[digits.length - 1 - i];
+      if (i % 2) { n *= 2; if (n > 9) n -= 9; }
+      sum += n;
+    }
+    return sum % 10 === 0;
+  }
+  function checkCard(v) {
+    const digits = v.replace(/\D/g, ''), n = digits.length;
+    if (!n) return { state: 'empty', text: 'The 16 digits on the front of your card.', progress: 0 };
+    if (n < 16) return { state: 'progress', text: `${n} of 16 digits.`, progress: n / 16 };
+    return luhn(digits)
+      ? { state: 'good', text: '✓ This card number checks out.', progress: 1 }
+      : { state: 'bad', text: 'One of these digits is off. Check it against your card.', progress: 1 };
+  }
+  function formatCard(v, pos) {
+    const all = v.replace(/\D/g, ''), digits = all.slice(0, 16);
+    const before = Math.min(16, v.slice(0, pos).replace(/\D/g, '').length);
+    const note = /[^\d\s]/.test(v) ? 'Only digits are kept.' : all.length > 16 ? 'Extra digits were left out.' : '';
+    return { value: digits.replace(/(.{4})(?=.)/g, '$1 '), caret: before ? before + Math.floor((before - 1) / 4) : 0, note };
+  }
+
+
+  /* ================= Unfold ================= */
+  function setupUnfold(root, opts = {}) {
+    const trigger = $('[aria-expanded]', root), panel = $('.unfold-panel', root);
+    const api = {
+      trigger,
+      get open() { return root.classList.contains('open'); },
+      set(open) {
+        if (open === api.open) return;
+        root.classList.toggle('open', open);
+        trigger.setAttribute('aria-expanded', open);
+        panel.inert = !open;
+        if (!open) return;
+        for (const other of opts.group || []) if (other !== api) other.set(false);
+        if (opts.onOpen) opts.onOpen();
+      },
+      close() { api.set(false); trigger.focus(); },
+    };
+    trigger.addEventListener('click', () => api.set(!api.open));
+    root.addEventListener('keydown', e => { if (e.key === 'Escape' && api.open) api.close(); });
+    if (opts.group) opts.group.push(api);
+    return api;
+  }
+
+  function setupPeople(root, cfg) {
+    const group = [];
+    for (const p of cfg.people) {
+      const row = document.createElement('div');
+      row.className = 'unfold';
+      row.innerHTML = `
+        <button type="button" class="unfold-trigger" aria-expanded="false"><span>${p.name}</span><span class="unfold-sum">${p.role}</span><span class="unfold-chev">›</span></button>
+        <div class="unfold-panel" inert><div class="unfold-inner"><div class="unfold-body">
+          <span class="cap">What ${p.name.split(' ')[0]} can do</span>
+          <div class="chips" role="radiogroup" aria-label="Role">${cfg.roles.map(r => `<button type="button" class="chip" role="radio" aria-checked="${r.name === p.role}" data-role="${r.name}">${r.name}</button>`).join('')}</div>
+          <span class="cap role-note"></span>
+          <div class="chips"><button type="button" class="chip" data-act="done">Done</button></div>
+        </div></div></div>`;
+      root.append(row);
+      const api = setupUnfold(row, { group });
+      const sum = $('.unfold-sum', row), note = $('.role-note', row);
+      const describe = role => { note.textContent = cfg.roles.find(r => r.name === role).note; };
+      describe(p.role);
+      row.addEventListener('click', e => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        if (chip.dataset.act === 'done') { api.close(); return; }
+        for (const c of $$('[data-role]', row)) c.setAttribute('aria-checked', c === chip);
+        sum.textContent = chip.dataset.role;
+        describe(chip.dataset.role);
+        log(cfg.log, `${p.name} is now ${chip.dataset.role}`);
+      });
+    }
+
+    const IDLE = '+ Invite someone', NOTE = 'They will join as a Viewer.';
+    const invite = document.createElement('div');
+    invite.className = 'unfold';
+    invite.innerHTML = `
+      <button type="button" class="unfold-trigger" aria-expanded="false"><span class="invite-label">${IDLE}</span><span class="unfold-chev">›</span></button>
+      <div class="unfold-panel" inert><div class="unfold-inner"><div class="unfold-body">
+        <input type="text" id="invite-email" inputmode="email" aria-label="Email of the person to invite" placeholder="name@company.com" autocomplete="off" spellcheck="false">
+        <span class="cap invite-note">${NOTE}</span>
+        <div class="chips"><button type="button" class="chip primary" data-act="send">Send invite</button><button type="button" class="chip" data-act="cancel">Cancel</button></div>
+      </div></div></div>`;
+    root.append(invite);
+    const input = $('input', invite), label = $('.invite-label', invite), note = $('.invite-note', invite);
+    let timer = 0;
+    const api = setupUnfold(invite, { group, onOpen: () => setTimeout(() => input.focus(), 60) });
+    function send() {
+      const email = input.value.trim();
+      if (!email.includes('@')) { note.textContent = 'Add their email address first.'; input.focus(); return; }
+      api.close();
+      input.value = '';
+      note.textContent = NOTE;
+      label.textContent = `✓ Invite sent to ${email}`;
+      log(cfg.log, `Invite sent to ${email}`);
+      clearTimeout(timer);
+      timer = setTimeout(() => { label.textContent = IDLE; }, 3500);
+    }
+    invite.addEventListener('click', e => {
+      const act = e.target.closest('.chip')?.dataset.act;
+      if (act === 'send') send();
+      else if (act === 'cancel') api.close();
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+  }
+
+  /* ================= Switch ================= */
+  function setupSwitch(root, cfg) {
+    root.innerHTML = `
+      <div class="switch-title">${cfg.name}</div>
+      <button type="button" class="switch-track" role="switch" aria-checked="false" aria-label="${cfg.name}">
+        <span class="switch-thumb"></span>
+        <span class="switch-side" data-side="off"><b>Off</b><small>${cfg.off}</small></span>
+        <span class="switch-side" data-side="on"><b>On</b><small>${cfg.on}</small></span>
+      </button>
+      <div class="unfold-panel" inert><div class="unfold-inner"><div class="switch-for chips" role="radiogroup" aria-label="How long it stays on">
+        <span class="cap">Stays on</span>${cfg.durations.map((d, i) => `<button type="button" class="chip" role="radio" data-i="${i}">${d.label}</button>`).join('')}
+      </div></div></div>
+      <p class="switch-status" aria-live="polite"></p>`;
+    const track = $('.switch-track', root), panel = $('.unfold-panel', root), status = $('.switch-status', root), chips = $$('.chip', root);
+    let on = false, dur = 0, endsAt = 0, timer = 0, tick = 0;
+
+    const stop = () => { clearTimeout(timer); clearInterval(tick); };
+    function render() {
+      root.classList.toggle('on', on);
+      root.classList.toggle('open', on);
+      track.setAttribute('aria-checked', on);
+      panel.inert = !on;
+      chips.forEach((c, i) => c.setAttribute('aria-checked', on && i === dur));
+    }
+    function describe() {
+      if (!on) return '';
+      if (!endsAt) return 'Stays on until you turn it off.';
+      const left = endsAt - Date.now();
+      if (left < 12e4) {
+        const s = Math.max(0, Math.ceil(left / 1000));
+        return `Turns itself off in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}.`;
+      }
+      const end = new Date(endsAt), n = dayDiff(end, new Date());
+      return `Turns itself off ${n === 0 ? '' : n === 1 ? 'tomorrow ' : `on ${fmtDay(end)} `}at ${fmtTime(end)}.`;
+    }
+    function choose(i, announce) {
+      stop();
+      dur = i;
+      const ms = cfg.durations[i].ms ? cfg.durations[i].ms() : 0;
+      endsAt = ms ? Date.now() + ms : 0;
+      if (ms) {
+        timer = setTimeout(() => {
+          stop();
+          on = false;
+          render();
+          status.textContent = 'Turned itself off, as planned.';
+          log(cfg.log, `${cfg.name}: turned itself off`);
+        }, ms);
+        if (ms < 12e4) tick = setInterval(() => { status.textContent = describe(); }, 250);
+      }
+      render();
+      status.textContent = describe();
+      if (announce) log(cfg.log, `${cfg.name}: on ${cfg.durations[i].label}`);
+    }
+    function set(v) {
+      if (v === on) return;
+      on = v;
+      if (on) choose(0, false);
+      else { stop(); endsAt = 0; render(); status.textContent = ''; }
+      log(cfg.log, `${cfg.name}: ${on ? 'on' : 'off'}`);
+    }
+
+    track.addEventListener('click', e => {
+      const side = e.detail === 0 ? null : e.target.closest('.switch-side');
+      set(side ? side.dataset.side === 'on' : !on);
+    });
+    for (const c of chips) c.addEventListener('click', () => choose(+c.dataset.i, true));
+    render();
+  }
+
+
+  /* ================= Amount ================= */
+  function calc(src) {
+    let i = 0;
+    const num = () => {
+      const m = /^(\d+\.?\d*|\.\d+)/.exec(src.slice(i));
+      if (!m) throw new Error('number expected');
+      i += m[0].length;
+      let v = parseFloat(m[0]);
+      if (src[i] === '%') { i++; v /= 100; }
+      return v;
+    };
+    const atom = () => {
+      if (src[i] === '(') {
+        i++;
+        const v = expr();
+        if (src[i] !== ')') throw new Error(') expected');
+        i++;
+        return v;
+      }
+      if (src[i] === '-') { i++; return -atom(); }
+      return num();
+    };
+    const term = () => {
+      let v = atom();
+      for (;;) {
+        const c = src[i];
+        if (c === '*' || c === 'x') { i++; v *= atom(); }
+        else if (c === '/') { i++; v /= atom(); }
+        else return v;
+      }
+    };
+    function expr() {
+      let v = term();
+      for (;;) {
+        const c = src[i];
+        if (c !== '+' && c !== '-') return v;
+        i++;
+        // "1200+10%" means ten percent of what came before, as on a calculator
+        const pct = /^(\d+\.?\d*)%(?=$|[+\-)])/.exec(src.slice(i));
+        let t;
+        if (pct) { i += pct[0].length; t = v * parseFloat(pct[1]) / 100; }
+        else t = term();
+        v += c === '+' ? t : -t;
+      }
+    }
+    const v = expr();
+    if (i < src.length || !isFinite(v)) throw new Error('unexpected input');
+    return v;
+  }
+  function parseMoney(text, cur) {
+    const s = text.replace(/[$,\s]/g, '').replace(/×/g, '*').toLowerCase();
+    if (!s) return null;
+    try { return /^[+\-*/x]/.test(s) ? calc(cur + s) : calc(s); } catch { return null; }
+  }
+  function parseDuration(text, cur) {
+    let s = text.trim().toLowerCase();
+    if (!s) return null;
+    let sign = 0;
+    if (s[0] === '+' || s[0] === '-') { sign = s[0] === '+' ? 1 : -1; s = s.slice(1).trim(); }
+    let mins = null, m;
+    if ((m = /^(\d+):(\d{1,2})$/.exec(s))) mins = +m[1] * 60 + +m[2];
+    else if ((m = /^(?:(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h))?\s*(?:(\d+(?:\.\d+)?)\s*(?:minutes?|mins?|m)?)?$/.exec(s)) && (m[1] || m[2])) mins = (+m[1] || 0) * 60 + (+m[2] || 0);
+    if (mins === null || !isFinite(mins)) return null;
+    return sign ? cur + sign * mins : mins;
+  }
+  function fmtDuration(v) {
+    const h = Math.floor(v / 60), m = v % 60;
+    return h && m ? `${h}h ${m}m` : h ? `${h}h` : `${m}m`;
+  }
+
+  function setupAmount(root, cfg) {
+    const input = $('input', root), hint = $('.amount-hint', root);
+    let value = cfg.value, drag = null;
+    const fit = v => clamp(Math.round(v), cfg.min, cfg.max);
+    const render = () => { input.value = cfg.format(value); };
+    const idle = () => { hint.classList.remove('ok'); hint.textContent = cfg.hint; };
+    const announce = () => log(cfg.log, `${cfg.name}: ${cfg.format(value)}`);
+    const scrubbing = v => { root.classList.toggle('scrubbing', v); document.body.classList.toggle('scrubbing', v); };
+
+    input.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || document.activeElement === input) return;
+      e.preventDefault();
+      input.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, x: e.pageX, from: value, moved: false };
+    });
+    input.addEventListener('mousedown', e => { if (document.activeElement !== input) e.preventDefault(); });
+    input.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.pageX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 5) return;
+      drag.moved = true;
+      scrubbing(true);
+      value = fit(drag.from + Math.round(dx / 8) * cfg.step * (e.shiftKey ? 10 : 1));
+      render();
+      const delta = value - drag.from;
+      hint.classList.add('ok');
+      hint.textContent = `${delta < 0 ? '−' : '+'}${cfg.format(Math.abs(delta))} from ${cfg.format(drag.from)}`;
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      scrubbing(false);
+      if (e.type === 'pointercancel') { value = d.from; render(); idle(); return; }
+      if (!d.moved) { input.focus(); input.select(); return; }
+      idle();
+      if (value !== d.from) announce();
+    };
+    input.addEventListener('pointerup', end);
+    input.addEventListener('pointercancel', end);
+
+    function commit() {
+      const v = cfg.parse(input.value, value), before = value;
+      if (v !== null) value = fit(v);
+      render();
+      if (value !== before) announce();
+    }
+    input.addEventListener('focus', () => { hint.classList.remove('ok'); hint.textContent = cfg.editHint; });
+    input.addEventListener('input', () => {
+      const v = cfg.parse(input.value, value);
+      hint.classList.toggle('ok', v !== null);
+      hint.textContent = v === null ? 'Keep typing…' : `= ${cfg.format(fit(v))}. Press Enter to keep it.`;
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); commit(); input.blur(); }
+      else if (e.key === 'Escape') { render(); input.blur(); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const before = value;
+        value = fit(value + (e.key === 'ArrowUp' ? 1 : -1) * cfg.step * (e.shiftKey ? 10 : 1));
+        render();
+        input.select();
+        if (value !== before) announce();
+      }
+    });
+    input.addEventListener('blur', () => { commit(); idle(); });
+    render();
+    idle();
+  }
+
+  /* ================= Order ================= */
+  function setupOrder(root, cfg) {
+    for (const label of cfg.items) {
+      const li = document.createElement('li');
+      li.className = 'order-item';
+      li.tabIndex = 0;
+      li.dataset.label = label;
+      li.innerHTML = `<span class="order-rank"></span><span>${label}</span><span class="order-grip" aria-hidden="true">⋮⋮</span>`;
+      root.append(li);
+    }
+    const items = () => [...root.children];
+    let drag = null;
+
+    function renumber() {
+      items().forEach((it, i, all) => {
+        $('.order-rank', it).textContent = i + 1;
+        it.setAttribute('aria-label', `${it.dataset.label}, ${i + 1} of ${all.length}`);
+      });
+    }
+    function announce(el) {
+      const i = items().indexOf(el);
+      log(cfg.log, `${el.dataset.label} is now ${i + 1} of ${root.children.length}${i < cfg.cut ? ', and makes the cut' : ''}`);
+    }
+    function moveTo(el, index) {
+      const list = items(), from = list.indexOf(el);
+      index = clamp(index, 0, list.length - 1);
+      if (index === from) return false;
+      const tops = new Map(list.map(it => [it, it.getBoundingClientRect().top]));
+      root.insertBefore(el, (index > from ? list[index + 1] : list[index]) || null);
+      for (const it of list) {
+        if (it === el && drag) continue;
+        const dy = tops.get(it) - it.getBoundingClientRect().top;
+        if (!dy) continue;
+        it.style.transition = 'none';
+        it.style.transform = `translateY(${dy}px)`;
+        void it.offsetHeight;
+        it.style.transition = '';
+        it.style.transform = '';
+      }
+      renumber();
+      return true;
+    }
+
+    root.addEventListener('pointerdown', e => {
+      const el = e.target.closest('.order-item');
+      if (e.button !== 0 || !el) return;
+      root.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, el, from: items().indexOf(el) };
+      el.classList.add('dragging');
+    });
+    root.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.order-item');
+      if (over && over !== drag.el && root.contains(over)) moveTo(drag.el, items().indexOf(over));
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      d.el.classList.remove('dragging');
+      if (e.type === 'pointercancel') { moveTo(d.el, d.from); return; }
+      if (items().indexOf(d.el) !== d.from) announce(d.el);
+    };
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+
+    root.addEventListener('keydown', e => {
+      const el = e.target.closest('.order-item');
+      if (!el || e.ctrlKey || e.metaKey) return;
+      const list = items(), i = list.indexOf(el);
+      const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      let target = null;
+      if (dir && (e.shiftKey || e.altKey)) target = i + dir;
+      else if (dir) { e.preventDefault(); list[clamp(i + dir, 0, list.length - 1)].focus(); return; }
+      else if (/^[1-9]$/.test(e.key) && +e.key <= list.length) target = +e.key - 1;
+      if (target === null) return;
+      e.preventDefault();
+      if (moveTo(el, target)) { el.focus(); announce(el); }
+    });
+    renumber();
+  }
+
+  /* ================= wire up the ootb side ================= */
+  const now = new Date(), HOUR = 36e5;
+  setupWhen($('#when'), { log: 'log-when', name: 'Meeting starts', initial: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9, 0) });
+
+  setupField($('#field-email'), { log: 'log-field', name: 'Email', check: checkEmail, format: formatEmail });
+  setupField($('#field-card'), { log: 'log-field', name: 'Card number', check: checkCard, format: formatCard });
+
+  setupPeople($('#people'), {
+    log: 'log-unfold',
+    people: [{ name: 'Priya Raman', role: 'Admin' }, { name: 'Marcus Lee', role: 'Editor' }, { name: 'Aiko Tanaka', role: 'Viewer' }],
+    roles: [
+      { name: 'Viewer', note: 'Can look, but cannot change anything.' },
+      { name: 'Editor', note: 'Can change content, but not people or billing.' },
+      { name: 'Admin', note: 'Can change everything, including people and billing.' },
+    ],
+  });
+  setupUnfold($('#explain'), { onOpen: () => log('log-unfold', 'Explanation of "seats" opened') });
+
+  const forever = { label: 'until I turn it off' }, halfMinute = { label: 'for 30 seconds', ms: () => 3e4 };
+  setupSwitch($('#switch-dnd'), {
+    log: 'log-switch', name: 'Do not disturb', off: 'Notifications reach you', on: 'Notifications are held back',
+    durations: [forever, halfMinute, { label: 'for 1 hour', ms: () => HOUR }, {
+      label: 'until 8 AM tomorrow',
+      ms: () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 8) - n; },
+    }],
+  });
+  setupSwitch($('#switch-share'), {
+    log: 'log-switch', name: 'Link sharing', off: 'Only invited people can open it', on: 'Anyone with the link can open it',
+    durations: [forever, halfMinute, { label: 'for 24 hours', ms: () => 24 * HOUR }, { label: 'for 7 days', ms: () => 168 * HOUR }],
+  });
+
+  setupAmount($('#amount-budget'), {
+    log: 'log-amount', name: 'Monthly budget', value: 1200, step: 10, min: 0, max: 100000,
+    format: v => '$' + v.toLocaleString('en-US'), parse: parseMoney,
+    hint: 'Drag sideways, or click to type.', editHint: 'Type a number or a sum: 450*3, +10%, -50',
+  });
+  setupAmount($('#amount-length'), {
+    log: 'log-amount', name: 'Meeting length', value: 45, step: 5, min: 5, max: 600,
+    format: fmtDuration, parse: parseDuration,
+    hint: 'Drag sideways, or click to type.', editHint: 'Type it your way: 1.5h, 2h 30m, 90, +15',
+  });
+
+  const PRIORITIES = ['Battery life', 'Weight', 'Screen quality', 'Price', 'Speed'];
+  setupOrder($('#order'), { log: 'log-order', items: PRIORITIES, cut: 3 });
+
+  /* ================= today's controls (for comparison only) ================= */
+  $('#old-date').addEventListener('change', e => log('log-when', `Today: date ${e.target.value}`));
+  $('#old-time').addEventListener('change', e => log('log-when', `Today: time ${e.target.value}`));
+
+  const oldCheck = (id, ok) => $(`#${id}`).addEventListener('blur', e => {
+    const bad = e.target.value !== '' && !ok(e.target.value);
+    $(`#${id}-err`).hidden = !bad;
+    if (e.target.value) log('log-field', `Today: ${bad ? 'rejected' : 'accepted'} (${e.target.value})`);
+  });
+  oldCheck('old-email', v => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v));
+  oldCheck('old-card', v => /^\d{16}$/.test(v.replace(/\s/g, '')));
+
+  const dialog = $('#old-dialog');
+  $('#old-invite').addEventListener('click', () => dialog.showModal());
+  $('#old-cancel').addEventListener('click', () => dialog.close());
+  $('#old-send').addEventListener('click', () => { dialog.close(); log('log-unfold', `Today: invite sent to ${$('#old-invite-email').value || 'nobody'}`); });
+
+  $('#old-dnd').addEventListener('change', e => log('log-switch', `Today: Do not disturb ${e.target.checked ? 'on' : 'off'}`));
+  $('#old-share').addEventListener('change', e => log('log-switch', `Today: Link sharing ${e.target.checked ? 'on' : 'off'}`));
+  $('#old-budget').addEventListener('change', e => log('log-amount', `Today: Monthly budget ${e.target.value}`));
+  $('#old-length').addEventListener('change', e => log('log-amount', `Today: Meeting length ${e.target.value}`));
+
+  const oldOrder = $('#old-order');
+  PRIORITIES.forEach((label, i) => {
+    const row = document.createElement('label');
+    row.append(label);
+    const sel = document.createElement('select');
+    PRIORITIES.forEach((_, n) => sel.add(new Option(n + 1, n + 1, false, n === i)));
+    row.append(sel);
+    oldOrder.append(row);
+  });
+  oldOrder.addEventListener('change', () => {
+    const ranks = $$('select', oldOrder).map(s => s.value);
+    const clash = ranks.length - new Set(ranks).size;
+    log('log-order', clash ? `Today: ${clash + 1} rows now share a rank` : 'Today: ranks changed');
+  });
+
+})();
+</script>
+</body>
+</html>

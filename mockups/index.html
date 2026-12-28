@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ootb concept mockups</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c0d12;
+    --panel: #14161e;
+    --panel-2: #1d2030;
+    --line: #2c3044;
+    --text: #eceef6;
+    --muted: #9ba1b6;
+    --accent: #9d8cff;
+    --accent-soft: rgba(157, 140, 255, .28);
+    --ok: #46dcb3;
+    --danger: #ff6b7f;
+    --ink: #0b0b12;
+    --spring: cubic-bezier(.3, 1.35, .5, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 96px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+  h3 { font-size: 12px; margin: 0 0 14px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 70ch; }
+  a { color: var(--accent); }
+  .nav { margin-bottom: 18px; font-size: 14px; color: var(--muted); }
+  .pill { align-self: center; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .pill.keep { color: var(--ok); border-color: var(--ok); }
+  .note { display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: 13px; }
+
+  .concept { margin-top: 44px; padding: 26px; border-radius: 24px; background: var(--panel); border: 1px solid var(--line); }
+  .concept-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 4px; }
+  .concept-head code { font: 600 22px ui-monospace, Consolas, monospace; color: var(--accent); }
+  .replaces { color: var(--muted); margin-bottom: 22px; }
+  .cols { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); gap: 20px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .col { padding: 20px; border-radius: 18px; border: 1px solid var(--line); min-width: 0; }
+  .col.new { background: linear-gradient(180deg, rgba(157, 140, 255, .07), transparent 60%); }
+  .stage { display: grid; place-items: center; min-height: 190px; padding: 22px 0 30px; }
+  .stage + .stage { border-top: 1px dashed var(--line); }
+  .stage-title { justify-self: start; align-self: start; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .action:has(.action-side[data-edge="top"]) { margin-top: 44px; }
+  .old-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .old-row label { display: flex; align-items: center; gap: 6px; }
+  .old-caption { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  .try { margin: 18px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .try li { margin: 2px 0; }
+  .try b { color: var(--text); font-weight: 600; }
+  kbd { font: 12px ui-monospace, Consolas, monospace; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); }
+  .log { margin-top: 18px; padding: 10px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .log span { color: var(--text); }
+  .log.flash { animation: flash .7s ease-out; }
+  @keyframes flash { from { border-color: var(--accent); } to { border-color: var(--line); } }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  /* ---------- Action ---------- */
+  .action { position: relative; display: inline-block; }
+  .action-main {
+    position: relative; overflow: hidden; min-width: 176px; height: 54px; padding: 0 26px;
+    border: 0; border-radius: 18px; background: var(--accent); color: var(--ink);
+    font: 600 16px system-ui, sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+    transition: transform .2s var(--spring), background .2s;
+  }
+  .action-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(255, 255, 255, .38); pointer-events: none; }
+  .action-label { position: relative; pointer-events: none; white-space: nowrap; }
+  .action-label .undo { margin-left: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(11, 11, 18, .18); font-size: 13px; }
+  .action[data-state="busy"] .action-main { cursor: progress; }
+  .action[data-state="done"] .action-main { background: var(--ok); }
+  .action[data-state="undone"] .action-main { background: var(--panel-2); color: var(--text); }
+  .action[data-hot="top"] .action-main { transform: translateY(-3px); }
+  .action[data-hot="bottom"] .action-main { transform: translateY(3px); }
+  .action[data-hot="left"] .action-main { transform: translateX(-3px); }
+  .action[data-hot="right"] .action-main { transform: translateX(3px); }
+
+  .action-side {
+    --s: .88;
+    position: absolute; height: 40px; padding: 0 16px; white-space: nowrap;
+    border-radius: 13px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    font: 500 14px system-ui, sans-serif; cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transform: translate(var(--bx), var(--by)) translate(var(--ox), var(--oy)) scale(var(--s));
+    transition: opacity .16s, transform .24s var(--spring), background .12s, color .12s;
+  }
+  .action-side[data-edge="top"] { bottom: calc(100% + 14px); left: 50%; --bx: -50%; --by: 0px; --ox: 0px; --oy: 12px; }
+  .action-side[data-edge="bottom"] { top: calc(100% + 14px); left: 50%; --bx: -50%; --by: 0px; --ox: 0px; --oy: -12px; }
+  .action-side[data-edge="right"] { left: calc(100% + 14px); top: 50%; --bx: 0px; --by: -50%; --ox: -12px; --oy: 0px; }
+  .action-side[data-edge="left"] { right: calc(100% + 14px); top: 50%; --bx: 0px; --by: -50%; --ox: 12px; --oy: 0px; }
+  .action.open .action-side { opacity: 1; pointer-events: auto; --ox: 0px; --oy: 0px; --s: 1; }
+  .action-side:hover, .action-side.hot { background: var(--accent); color: var(--ink); border-color: transparent; }
+  .action.open .action-side.hot { --s: 1.08; }
+
+  .action-notch { position: absolute; background: var(--accent); opacity: .7; border-radius: 3px; transition: opacity .15s; pointer-events: none; }
+  .action-notch[data-edge="top"], .action-notch[data-edge="bottom"] { width: 18px; height: 3px; left: calc(50% - 9px); }
+  .action-notch[data-edge="left"], .action-notch[data-edge="right"] { width: 3px; height: 18px; top: calc(50% - 9px); }
+  .action-notch[data-edge="top"] { top: -7px; }
+  .action-notch[data-edge="bottom"] { bottom: -7px; }
+  .action-notch[data-edge="left"] { left: -7px; }
+  .action-notch[data-edge="right"] { right: -7px; }
+  .action.open .action-notch, .action:not([data-state="idle"]) .action-notch { opacity: 0; }
+
+  .action.hold .action-main { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 2px var(--danger); }
+  .action.hold .action-fill { background: var(--danger); opacity: .35; }
+  .action.hold[data-state="done"] .action-main { background: var(--ok); color: var(--ink); box-shadow: none; }
+  .action.hold[data-state="done"] .action-fill { background: rgba(255, 255, 255, .38); opacity: 1; }
+
+  /* ---------- Level ---------- */
+  .level {
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;
+    width: min(320px, 100%); height: 64px; padding: 0 22px; border-radius: 22px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .level-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, rgba(157, 140, 255, .45), rgba(157, 140, 255, .8)); transition: width .28s var(--spring); }
+  .level.dragging.smooth .level-fill { transition: none; }
+  .level-name, .level-value { position: relative; font-weight: 600; pointer-events: none; }
+  .level-name { color: var(--muted); transition: color .2s; }
+  .level.on .level-name { color: var(--text); }
+  .level-value { font-variant-numeric: tabular-nums; }
+  .level-tick { position: absolute; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--text); opacity: .35; pointer-events: none; }
+  .level-stack { display: grid; gap: 16px; justify-items: center; width: 100%; }
+
+  /* ---------- OneOf: scrub row ---------- */
+  .oneof-wrap { width: min(460px, 100%); }
+  .oneof { position: relative; display: flex; padding: 5px; border-radius: 18px; background: var(--panel-2); border: 1px solid var(--line); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; }
+  .oneof-thumb { position: absolute; top: 5px; left: 0; height: 44px; border-radius: 13px; background: var(--accent); transition: transform .3s var(--spring), width .3s var(--spring), opacity .15s; pointer-events: none; }
+  .oneof-opt { position: relative; flex: 1; height: 44px; padding: 0 6px; border: 0; background: none; border-radius: 13px; color: var(--muted); font: 600 14px system-ui, sans-serif; cursor: pointer; transition: color .15s; }
+  .oneof-opt.under { color: var(--ink); }
+  .oneof.previewing .oneof-thumb { opacity: .38; }
+  .oneof.previewing .oneof-opt.under { color: var(--text); }
+  .oneof.previewing .oneof-opt.selected { color: var(--text); }
+  .oneof.previewing .oneof-opt.selected::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .oneof-meaning { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+  .oneof-tag { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
+  .oneof-tag.preview { background: var(--accent-soft); color: var(--text); }
+  .oneof-desc { margin: 8px 0 10px; font-size: 14px; }
+  .sample { --pad: 8px; --fs: 13px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .sample[data-density="0"] { --pad: 3px; --fs: 12px; }
+  .sample[data-density="2"] { --pad: 14px; --fs: 14px; }
+  .sample div { display: flex; gap: 12px; padding: var(--pad) 12px; font-size: var(--fs); border-top: 1px solid var(--line); transition: padding .22s, font-size .22s; }
+  .sample div:first-child { border-top: 0; }
+  .sample b { flex: 0 0 64px; font-weight: 600; }
+  .sample span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- OneOf: roller ---------- */
+  .roller { width: min(320px, 100%); padding: 10px 6px 6px; border-radius: 20px; background: var(--panel-2); border: 1px solid var(--line); cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .roller-head { display: flex; justify-content: space-between; gap: 10px; padding: 0 14px 4px; font-size: 12px; color: var(--muted); }
+  .roller-query.typing { color: var(--accent); font-weight: 600; }
+  .roller-window { height: 36px; overflow: hidden; transition: height .28s var(--spring); }
+  .roller-rows { transform: translateY(-72px); transition: transform .28s var(--spring); }
+  .roller.open .roller-window { height: 180px; }
+  .roller.open .roller-rows { transform: none; }
+  .roller-row { height: 36px; line-height: 36px; padding: 0 14px; border-radius: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .roller-row[data-offset="-2"], .roller-row[data-offset="2"] { opacity: .45; }
+  .roller-row[data-offset="-1"], .roller-row[data-offset="1"] { opacity: .78; }
+  .roller-row.current { color: var(--text); font-weight: 600; font-size: 16px; }
+  .roller.open .roller-row.current { background: var(--accent); color: var(--ink); }
+  .roller-row.empty { cursor: default; }
+
+  /* ---------- AnyOf ---------- */
+  .anyof-wrap { width: min(460px, 100%); }
+  .anyof { display: flex; gap: 8px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .anyof.list { flex-direction: column; gap: 6px; }
+  .anyof-item { border: 1px solid var(--line); background: var(--panel-2); color: var(--text); border-radius: 14px; font: 600 14px system-ui, sans-serif; cursor: pointer; transition: background .12s, border-color .12s, transform .18s var(--spring); }
+  .anyof:not(.list) .anyof-item { flex: 1; height: 52px; padding: 0; }
+  .anyof.list .anyof-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 16px; text-align: left; font-weight: 500; }
+  .anyof.list .anyof-item small { color: var(--muted); font-size: 13px; }
+  .anyof-item[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .anyof:not(.list) .anyof-item[aria-selected="true"] { background: var(--accent); color: var(--ink); transform: translateY(-2px); }
+  .anyof.list .anyof-item[aria-selected="true"] small::after { content: "  ✓"; color: var(--accent); font-weight: 700; }
+  .anyof-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding: 6px 8px 6px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; }
+  .anyof-bar .sum { flex: 1; min-width: 120px; }
+  .anyof-bar button { height: 30px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: 500 13px system-ui, sans-serif; cursor: pointer; }
+  .anyof-bar button:hover { border-color: var(--accent); }
+  .anyof-bar button[hidden] { display: none; }
+
+  /* ---------- today's controls ---------- */
+  .old-split { position: relative; display: inline-flex; }
+  .old-menu { position: absolute; top: 100%; left: 0; z-index: 5; margin: 2px 0 0; padding: 4px; list-style: none; min-width: 170px; background: #2b2b2b; border: 1px solid #555; }
+  .old-menu[hidden] { display: none; }
+  .old-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; padding: 5px 8px; font: inherit; cursor: pointer; }
+  .old-menu button:hover { background: #444; }
+  .old-list { display: grid; gap: 4px; margin-bottom: 14px; }
+  dialog { border: 1px solid #555; background: #2b2b2b; color: var(--text); padding: 18px; }
+  dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  dialog menu { display: flex; gap: 8px; justify-content: flex-end; margin: 16px 0 0; padding: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="nav">Round 1 (this page) &nbsp;·&nbsp; <a href="round2.html">Round 2: When, Field, Unfold, Switch, Amount, Order</a></p>
+  <h1>ootb concept mockups</h1>
+  <p class="lead">Four ideas for replacing traditional controls. Each section shows today's control on the left and the ootb idea on the right. Everything on the right works with a mouse, a touch screen and the keyboard.</p>
+  <span class="note">Throwaway mockup for judging the ideas. The look is a placeholder; the behaviour is what to evaluate.</span>
+
+  <!-- ================= ACTION ================= -->
+  <section class="concept" id="concept-action">
+    <div class="concept-head"><h2>1.</h2><code>Action</code><span class="pill keep">Kept</span></div>
+    <p class="replaces">Replaces the button, the dropdown button and the "are you sure" dialog.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">Extra actions hide in a dropdown:</p>
+        <div class="old-row">
+          <div class="old-split">
+            <button type="button" id="old-send">Send</button><button type="button" id="old-more" aria-label="More send options">▾</button>
+            <ul class="old-menu" id="old-menu" hidden>
+              <li><button type="button">Schedule</button></li>
+              <li><button type="button">Send and archive</button></li>
+              <li><button type="button">Save draft</button></li>
+            </ul>
+          </div>
+        </div>
+        <p class="old-caption">Dangerous actions open a dialog:</p>
+        <div class="old-row"><button type="button" id="old-delete">Delete project</button></div>
+        <dialog id="old-dialog">
+          <p>Are you sure you want to delete this project?</p>
+          <menu><button type="button" id="old-cancel">Cancel</button><button type="button" id="old-confirm">Delete</button></menu>
+        </dialog>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <p class="stage-title">Several actions in one control</p>
+          <div class="action" id="action-send" data-state="idle">
+            <button type="button" class="action-main" aria-describedby="action-send-help"><span class="action-fill"></span><span class="action-label">Send</span></button>
+            <button type="button" class="action-side" data-edge="top" tabindex="-1">Schedule</button>
+            <button type="button" class="action-side" data-edge="right" tabindex="-1">Send and archive</button>
+            <button type="button" class="action-side" data-edge="left" tabindex="-1">Save draft</button>
+          </div>
+          <span id="action-send-help" hidden>Arrow keys choose more actions: up Schedule, right Send and archive, left Save draft.</span>
+        </div>
+        <div class="stage">
+          <p class="stage-title">Dangerous action without a dialog</p>
+          <div class="action hold" id="action-delete" data-state="idle">
+            <button type="button" class="action-main"><span class="action-fill"></span><span class="action-label">Delete project</span></button>
+          </div>
+        </div>
+        <ul class="try">
+          <li><b>Click</b> Send: it sends, shows progress, then offers Undo for a few seconds, all inside the control.</li>
+          <li><b>Hover</b> Send and click an edge action, or <b>press and slide</b> toward an edge and release.</li>
+          <li>Keyboard: focus Send, press <kbd>↑</kbd> <kbd>→</kbd> <kbd>←</kbd> to pick an edge, <kbd>Enter</kbd> to run, <kbd>Esc</kbd> to back out.</li>
+          <li><b>Press and hold</b> Delete project until it fills. Letting go early cancels. Keyboard: hold <kbd>Enter</kbd>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-action">Last result: <span>nothing yet</span></p>
+  </section>
+
+  <!-- ================= LEVEL ================= -->
+  <section class="concept" id="concept-level">
+    <div class="concept-head"><h2>2.</h2><code>Level</code><span class="pill">Parked: fine, but rarely needed</span></div>
+    <p class="replaces">Replaces the toggle, and the toggle-plus-slider pair.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">On/off and "how much" are two controls:</p>
+        <div class="old-row"><label><input type="checkbox" id="old-light"> Night light</label></div>
+        <div class="old-row"><label>Strength <input type="range" id="old-light-range" min="0" max="100" value="60"></label></div>
+        <p class="old-caption">A third state needs a different control:</p>
+        <div class="old-row">
+          <label>Notifications
+            <select id="old-notify"><option>Off</option><option>Mentions</option><option>Everything</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <div class="level-stack">
+            <div class="level smooth" id="level-light" role="slider" tabindex="0" aria-label="Night light" aria-valuemin="0" aria-valuemax="100">
+              <span class="level-fill"></span><span class="level-name">Night light</span><span class="level-value">Off</span>
+            </div>
+            <div class="level" id="level-notify" role="slider" tabindex="0" aria-label="Notifications" aria-valuemin="0" aria-valuemax="2">
+              <span class="level-fill"></span><span class="level-name">Notifications</span><span class="level-value">Off</span>
+            </div>
+          </div>
+        </div>
+        <ul class="try">
+          <li><b>Tap</b> either control: it turns on or off, and remembers the last level.</li>
+          <li><b>Drag</b> sideways: Night light sets a strength; Notifications snaps to Off, Mentions or Everything.</li>
+          <li>Keyboard: <kbd>Space</kbd> toggles, <kbd>←</kbd> <kbd>→</kbd> change the level.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-level">Last result: <span>nothing yet</span></p>
+  </section>
+
+  <!-- ================= ONEOF ================= -->
+  <section class="concept" id="concept-oneof">
+    <div class="concept-head"><h2>3.</h2><code>OneOf</code><span class="pill keep">Kept</span></div>
+    <p class="replaces">Replaces the radio group and the dropdown.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">You must commit to see what an option does:</p>
+        <div class="old-list" id="old-density">
+          <label><input type="radio" name="old-density"> Compact</label>
+          <label><input type="radio" name="old-density" checked> Comfortable</label>
+          <label><input type="radio" name="old-density"> Spacious</label>
+        </div>
+        <p class="old-caption">Long lists open a floating list:</p>
+        <div class="old-row"><label>Country <select id="old-country"></select></label></div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <p class="stage-title">Few options: preview before you commit</p>
+          <div class="oneof-wrap">
+            <div class="oneof" id="oneof-density" role="radiogroup" aria-label="Density">
+              <span class="oneof-thumb"></span>
+              <button type="button" class="oneof-opt" role="radio">Compact</button>
+              <button type="button" class="oneof-opt" role="radio">Comfortable</button>
+              <button type="button" class="oneof-opt" role="radio">Spacious</button>
+            </div>
+            <div class="oneof-meaning">
+              <span class="oneof-tag" id="oneof-tag">Current</span>
+              <p class="oneof-desc" id="oneof-desc"></p>
+              <div class="sample" id="oneof-sample" data-density="1">
+                <div><b>Priya</b><span>Design review moved to Thursday</span></div>
+                <div><b>Marcus</b><span>Quarterly numbers are in</span></div>
+                <div><b>Aiko</b><span>Lunch on Friday?</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage">
+          <p class="stage-title">Many options: roll or type, in place</p>
+          <div class="roller" id="roller" tabindex="0" role="combobox" aria-label="Country" aria-expanded="false">
+            <div class="roller-head"><span>Country</span><span class="roller-query"></span></div>
+            <div class="roller-window"><div class="roller-rows"></div></div>
+          </div>
+        </div>
+        <ul class="try">
+          <li>Density: <b>hover</b>, or <b>press and slide</b> across the options. The sample below changes live; nothing is saved until you click or release.</li>
+          <li>Country: <b>click</b> it, then <b>drag up and down</b>, use the <b>scroll wheel</b>, or just <b>type</b> (try "ind"). Click a row or press <kbd>Enter</kbd> to choose, <kbd>Esc</kbd> to back out.</li>
+          <li>It opens in place and pushes the page down. There is no floating list.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-oneof">Last result: <span>nothing yet</span></p>
+  </section>
+
+  <!-- ================= ANYOF ================= -->
+  <section class="concept" id="concept-anyof">
+    <div class="concept-head"><h2>4.</h2><code>AnyOf</code><span class="pill keep">Kept</span></div>
+    <p class="replaces">Replaces the checkbox list.</p>
+    <div class="cols">
+      <div class="col old">
+        <h3>Today</h3>
+        <p class="old-caption">One click per small box:</p>
+        <div class="old-list" id="old-days"></div>
+      </div>
+      <div class="col new">
+        <h3>ootb</h3>
+        <div class="stage">
+          <p class="stage-title">Repeat on</p>
+          <div class="anyof-wrap">
+            <div class="anyof" id="anyof-days" role="listbox" aria-multiselectable="true" aria-label="Repeat on"></div>
+            <div class="anyof-bar" id="anyof-days-bar"><span class="sum"></span><button type="button" data-act="all">All</button><button type="button" data-act="clear">Clear</button></div>
+          </div>
+        </div>
+        <div class="stage">
+          <p class="stage-title">Files</p>
+          <div class="anyof-wrap">
+            <div class="anyof list" id="anyof-files" role="listbox" aria-multiselectable="true" aria-label="Files"></div>
+            <div class="anyof-bar" id="anyof-files-bar"><span class="sum"></span><button type="button" data-act="archive">Archive</button><button type="button" data-act="delete">Delete</button><button type="button" data-act="clear">Clear</button></div>
+          </div>
+        </div>
+        <ul class="try">
+          <li><b>Press on Mon and drag to Fri</b>: five days in one movement. Drag back to shrink the run.</li>
+          <li>Dragging from a selected item <b>clears</b> a run instead.</li>
+          <li>The bar under each set says what the selection means and holds the actions for it.</li>
+          <li>Keyboard: arrow keys move, <kbd>Space</kbd> toggles, <kbd>Shift</kbd> + arrows extends.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="log" id="log-anyof">Last result: <span>nothing yet</span></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const isActivate = e => e.key === 'Enter' || e.key === ' ';
+
+  function log(id, msg) {
+    const el = document.getElementById(id);
+    $('span', el).textContent = msg;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+
+  function animateFill(fill, from, to, ms) {
+    fill.style.transition = 'none';
+    fill.style.width = from + '%';
+    void fill.offsetWidth;
+    fill.style.transition = ms ? `width ${ms}ms linear` : 'none';
+    fill.style.width = to + '%';
+  }
+
+  const BUSY_MS = 1000, UNDO_MS = 4000, UNDO_GUARD_MS = 350;
+
+  /* ================= Action: main + edge actions ================= */
+  function setupAction(root, cfg) {
+    const main = $('.action-main', root), label = $('.action-label', root), fill = $('.action-fill', root);
+    const sides = {};
+    for (const el of $$('.action-side', root)) {
+      sides[el.dataset.edge] = el;
+      const notch = document.createElement('span');
+      notch.className = 'action-notch';
+      notch.dataset.edge = el.dataset.edge;
+      root.append(notch);
+    }
+    const SLIDE = 26, CANCEL = 170;
+    let state = 'idle', hot = null, press = null, cancelled = false, closeTimer = 0, timer = 0, undoReadyAt = 0;
+
+    const setState = s => { state = s; root.dataset.state = s; };
+    const setOpen = v => root.classList.toggle('open', v && state === 'idle');
+    const setHot = edge => {
+      hot = edge && sides[edge] ? edge : null;
+      for (const [e, el] of Object.entries(sides)) el.classList.toggle('hot', e === hot);
+      root.dataset.hot = hot || '';
+    };
+
+    function reset() {
+      clearTimeout(timer);
+      setState('idle');
+      label.textContent = cfg.main.label;
+      animateFill(fill, 0, 0, 0);
+      if (root.matches(':hover') && matchMedia('(hover: hover)').matches) setOpen(true);
+    }
+    function run(key) {
+      if (state !== 'idle') return;
+      const a = key === 'main' ? cfg.main : cfg.sides[key];
+      setHot(null); setOpen(false);
+      setState('busy');
+      label.textContent = a.busy;
+      animateFill(fill, 0, 100, BUSY_MS);
+      timer = setTimeout(() => {
+        setState('done');
+        label.innerHTML = `${a.done} <span class="undo">Undo</span>`;
+        undoReadyAt = performance.now() + UNDO_GUARD_MS;
+        animateFill(fill, 100, 0, UNDO_MS);
+        log(cfg.log, a.done);
+        timer = setTimeout(reset, UNDO_MS);
+      }, BUSY_MS);
+    }
+    function undo() {
+      if (state !== 'done' || performance.now() < undoReadyAt) return;
+      clearTimeout(timer);
+      setState('undone');
+      label.textContent = 'Undone';
+      animateFill(fill, 0, 0, 0);
+      log(cfg.log, 'Undone');
+      timer = setTimeout(reset, 900);
+    }
+
+    main.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      if (state === 'done') { undo(); return; }
+      if (state !== 'idle') return;
+      main.setPointerCapture(e.pointerId);
+      press = { id: e.pointerId, x: e.pageX, y: e.pageY };
+      cancelled = false;
+      setOpen(true);
+    });
+    main.addEventListener('pointermove', e => {
+      if (!press || e.pointerId !== press.id) return;
+      const dx = e.pageX - press.x, dy = e.pageY - press.y, d = Math.hypot(dx, dy);
+      if (d < SLIDE) { setHot(null); cancelled = false; return; }
+      if (d > CANCEL) { setHot(null); cancelled = true; return; }
+      const edge = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'bottom' : 'top');
+      setHot(edge);
+      cancelled = !sides[edge];
+    });
+    const release = e => {
+      if (!press || e.pointerId !== press.id) return;
+      press = null;
+      if (e.type === 'pointercancel' || (cancelled && !hot)) {
+        setHot(null);
+        if (e.pointerType !== 'mouse' || !root.matches(':hover')) setOpen(false);
+        return;
+      }
+      run(hot || 'main');
+    };
+    main.addEventListener('pointerup', release);
+    main.addEventListener('pointercancel', release);
+
+    root.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(closeTimer);
+      setOpen(true);
+    });
+    root.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => { if (!press && !hot) setOpen(false); }, 180);
+    });
+    for (const [edge, el] of Object.entries(sides)) el.addEventListener('click', () => run(edge));
+
+    main.addEventListener('keydown', e => {
+      const edge = { ArrowUp: 'top', ArrowRight: 'right', ArrowDown: 'bottom', ArrowLeft: 'left' }[e.key];
+      if (isActivate(e)) {
+        e.preventDefault();
+        if (e.repeat) return;
+        if (state === 'done') undo(); else run(hot || 'main');
+      } else if (edge && state === 'idle') {
+        e.preventDefault();
+        if (sides[edge]) { setOpen(true); setHot(edge); }
+      } else if (e.key === 'Escape') {
+        setHot(null); setOpen(false);
+      }
+    });
+    main.addEventListener('keyup', e => { if (e.key === ' ') e.preventDefault(); });
+    main.addEventListener('blur', () => { setHot(null); if (!root.matches(':hover')) setOpen(false); });
+  }
+
+  /* ================= Action: hold to confirm ================= */
+  function setupHold(root, cfg) {
+    const main = $('.action-main', root), label = $('.action-label', root), fill = $('.action-fill', root);
+    const HOLD_MS = 1100;
+    let state = 'idle', timer = 0, hintTimer = 0, undoReadyAt = 0;
+    const setState = s => { state = s; root.dataset.state = s; };
+
+    function reset() {
+      clearTimeout(timer);
+      setState('idle');
+      label.textContent = cfg.label;
+      animateFill(fill, 0, 0, 0);
+    }
+    function start() {
+      if (state === 'done') { undo(); return; }
+      if (state !== 'idle') return;
+      clearTimeout(hintTimer);
+      setState('holding');
+      label.textContent = 'Keep holding…';
+      animateFill(fill, 0, 100, HOLD_MS);
+      timer = setTimeout(() => {
+        setState('done');
+        label.innerHTML = `${cfg.done} <span class="undo">Undo</span>`;
+        undoReadyAt = performance.now() + UNDO_GUARD_MS;
+        animateFill(fill, 100, 0, UNDO_MS);
+        log(cfg.log, cfg.done);
+        timer = setTimeout(reset, UNDO_MS);
+      }, HOLD_MS);
+    }
+    function cancel() {
+      if (state !== 'holding') return;
+      clearTimeout(timer);
+      setState('idle');
+      fill.style.transition = 'width 180ms ease-out';
+      fill.style.width = '0%';
+      label.textContent = cfg.hint;
+      log(cfg.log, 'Released early, nothing deleted');
+      hintTimer = setTimeout(() => { if (state === 'idle') label.textContent = cfg.label; }, 1600);
+    }
+    function undo() {
+      if (state !== 'done' || performance.now() < undoReadyAt) return;
+      clearTimeout(timer);
+      setState('undone');
+      label.textContent = 'Restored';
+      animateFill(fill, 0, 0, 0);
+      log(cfg.log, 'Restored');
+      timer = setTimeout(reset, 900);
+    }
+
+    main.addEventListener('pointerdown', e => { if (e.button !== 0) return; main.setPointerCapture(e.pointerId); start(); });
+    main.addEventListener('pointerup', cancel);
+    main.addEventListener('pointercancel', cancel);
+    main.addEventListener('contextmenu', e => e.preventDefault());
+    main.addEventListener('keydown', e => { if (isActivate(e)) { e.preventDefault(); if (!e.repeat) start(); } });
+    main.addEventListener('keyup', e => { if (isActivate(e)) { e.preventDefault(); cancel(); } });
+    main.addEventListener('blur', cancel);
+  }
+
+  /* ================= Level ================= */
+  function setupLevel(root, cfg) {
+    const fill = $('.level-fill', root), out = $('.level-value', root);
+    const stops = cfg.stops, max = stops ? stops.length - 1 : 100, step = stops ? 1 : 5;
+    let value = 0, last = cfg.lastOn, drag = null;
+
+    if (stops) stops.forEach((_, i) => {
+      if (i === 0 || i === max) return;
+      const t = document.createElement('span');
+      t.className = 'level-tick';
+      t.style.left = (i / max * 100) + '%';
+      root.append(t);
+    });
+
+    const text = () => stops ? stops[value] : (value === 0 ? 'Off' : value + '%');
+    function render() {
+      fill.style.width = (value / max * 100) + '%';
+      root.classList.toggle('on', value > 0);
+      out.textContent = text();
+      root.setAttribute('aria-valuenow', value);
+      root.setAttribute('aria-valuetext', text());
+    }
+    function set(v, announce = true) {
+      v = clamp(Math.round(v), 0, max);
+      if (v === value) return;
+      value = v;
+      if (v > 0) last = v;
+      render();
+      if (announce) log(cfg.log, `${cfg.name}: ${text()}`);
+    }
+    const toggle = () => set(value > 0 ? 0 : last);
+
+    root.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      root.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, x: e.clientX, from: value, moved: false, w: root.getBoundingClientRect().width };
+    });
+    root.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 6) return;
+      drag.moved = true;
+      root.classList.add('dragging');
+      set(drag.from + dx / drag.w * max, false);
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      root.classList.remove('dragging');
+      if (e.type === 'pointercancel') return;
+      if (!d.moved) toggle();
+      else if (value !== d.from) log(cfg.log, `${cfg.name}: ${text()}`);
+    };
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+    root.addEventListener('keydown', e => {
+      if (isActivate(e)) { e.preventDefault(); if (!e.repeat) toggle(); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); set(value + step); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); set(value - step); }
+      else if (e.key === 'Home') { e.preventDefault(); set(0); }
+      else if (e.key === 'End') { e.preventDefault(); set(max); }
+    });
+    render();
+  }
+
+  /* ================= OneOf: scrub row with live preview ================= */
+  function setupOneOf(root, cfg) {
+    const opts = $$('.oneof-opt', root), thumb = $('.oneof-thumb', root);
+    let selected = cfg.initial, preview = null, scrub = null;
+
+    function render() {
+      const shown = preview ?? selected, previewing = shown !== selected;
+      const el = opts[shown];
+      thumb.style.width = el.offsetWidth + 'px';
+      thumb.style.transform = `translateX(${el.offsetLeft}px)`;
+      root.classList.toggle('previewing', previewing);
+      opts.forEach((o, i) => {
+        o.classList.toggle('selected', i === selected);
+        o.classList.toggle('under', i === shown);
+        o.setAttribute('aria-checked', i === selected);
+        o.tabIndex = i === selected ? 0 : -1;
+      });
+      cfg.show(shown, previewing);
+    }
+    function indexAt(x) {
+      let best = 0, bestDist = Infinity;
+      opts.forEach((o, i) => {
+        const r = o.getBoundingClientRect();
+        const dist = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      return best;
+    }
+    function commit(i) {
+      preview = null;
+      const changed = i !== selected;
+      selected = i;
+      render();
+      if (changed) log(cfg.log, `${cfg.name}: ${opts[i].textContent}`);
+    }
+
+    root.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      root.setPointerCapture(e.pointerId);
+      scrub = { id: e.pointerId };
+      preview = indexAt(e.clientX);
+      render();
+    });
+    root.addEventListener('pointermove', e => {
+      if (scrub ? e.pointerId !== scrub.id : e.pointerType !== 'mouse') return;
+      const i = indexAt(e.clientX);
+      if (i !== preview) { preview = i; render(); }
+    });
+    root.addEventListener('pointerup', e => {
+      if (!scrub || e.pointerId !== scrub.id) return;
+      scrub = null;
+      const i = preview ?? selected;
+      commit(i);
+      opts[i].focus({ preventScroll: true });
+      if (e.pointerType === 'mouse') preview = i;
+    });
+    root.addEventListener('pointercancel', () => { scrub = null; preview = null; render(); });
+    root.addEventListener('pointerleave', () => { if (!scrub && preview !== null) { preview = null; render(); } });
+    root.addEventListener('keydown', e => {
+      const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+      if (dir) {
+        e.preventDefault();
+        const i = clamp(selected + dir, 0, opts.length - 1);
+        commit(i);
+        opts[i].focus();
+      } else if (e.key === 'Escape' && scrub) {
+        scrub = null; preview = null; render();
+      }
+    });
+    addEventListener('resize', render);
+    render();
+  }
+
+  /* ================= OneOf: in-place roller ================= */
+  function setupRoller(root, cfg) {
+    const rows = $('.roller-rows', root), q = $('.roller-query', root);
+    const items = cfg.items, ROW = 36;
+    let committed = items.indexOf(cfg.initial), open = false, query = '', list = items, idx = committed, drag = null, wheelAcc = 0;
+
+    function filter() {
+      if (!query) { list = items; idx = committed; return; }
+      const s = query.toLowerCase();
+      const starts = items.filter(x => x.toLowerCase().startsWith(s));
+      const contains = items.filter(x => !x.toLowerCase().startsWith(s) && x.toLowerCase().includes(s));
+      list = starts.concat(contains);
+      idx = 0;
+    }
+    function render() {
+      root.classList.toggle('open', open);
+      root.setAttribute('aria-expanded', open);
+      q.classList.toggle('typing', open && !!query);
+      q.textContent = !open ? 'drag, scroll or type' : query ? `typing: ${query}` : 'type to narrow';
+      rows.textContent = '';
+      for (let o = -2; o <= 2; o++) {
+        const row = document.createElement('div');
+        row.className = 'roller-row';
+        row.dataset.offset = o;
+        const item = list[idx + o];
+        if (o === 0) row.classList.add('current');
+        if (!list.length && o === 0) { row.textContent = `No match for "${query}"`; row.classList.add('empty'); }
+        else if (item === undefined) { row.innerHTML = '&nbsp;'; row.classList.add('empty'); }
+        else row.textContent = item;
+        rows.append(row);
+      }
+    }
+    const move = n => { if (list.length) { idx = clamp(n, 0, list.length - 1); render(); } };
+    function openIt() { if (open) return; open = true; query = ''; filter(); render(); }
+    function close(keep) {
+      if (!open) return;
+      if (keep && list.length) {
+        const next = items.indexOf(list[idx]);
+        if (next !== committed) { committed = next; log(cfg.log, `${cfg.name}: ${items[committed]}`); }
+      }
+      open = false; query = ''; filter(); render();
+    }
+
+    root.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      const justOpened = !open;
+      const row = e.target.closest('.roller-row');
+      const offset = row && !row.classList.contains('empty') ? +row.dataset.offset : null;
+      openIt();
+      root.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, y: e.clientY, from: idx, moved: false, justOpened, offset };
+    });
+    root.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dy) < 6) return;
+      drag.moved = true;
+      move(drag.from - Math.round(dy / ROW));
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      if (e.type === 'pointercancel' || d.moved || d.justOpened || d.offset === null) return;
+      move(idx + d.offset);
+      close(true);
+    };
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+    root.addEventListener('wheel', e => {
+      if (!open) return;
+      e.preventDefault();
+      wheelAcc += e.deltaY;
+      const steps = Math.trunc(wheelAcc / 40);
+      if (steps) { wheelAcc -= steps * 40; move(idx + steps); }
+    }, { passive: false });
+    root.addEventListener('focus', () => { if (root.matches(':focus-visible')) openIt(); });
+    root.addEventListener('blur', () => close(true));
+    root.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!open) openIt(); else move(idx + (k === 'ArrowDown' ? 1 : -1)); }
+      else if (k === 'PageDown' || k === 'PageUp') { e.preventDefault(); openIt(); move(idx + (k === 'PageDown' ? 5 : -5)); }
+      else if (k === 'Home' || k === 'End') { e.preventDefault(); openIt(); move(k === 'Home' ? 0 : list.length - 1); }
+      else if (k === 'Enter') { e.preventDefault(); if (open) close(true); else openIt(); }
+      else if (k === 'Escape') { if (open) { e.preventDefault(); close(false); } }
+      else if (k === 'Backspace') { e.preventDefault(); if (open && query) { query = query.slice(0, -1); filter(); render(); } }
+      else if (k.length === 1) {
+        e.preventDefault();
+        if (k === ' ' && !query) { if (open) close(true); else openIt(); return; }
+        openIt();
+        query += k; filter(); render();
+      }
+    });
+    render();
+  }
+
+  /* ================= AnyOf ================= */
+  function setupAnyOf(root, bar, cfg) {
+    cfg.items.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'anyof-item';
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', 'false');
+      b.tabIndex = i === 0 ? 0 : -1;
+      if (it.meta) { b.append(it.label); const s = document.createElement('small'); s.textContent = it.meta; b.append(s); }
+      else { b.textContent = it.label; b.setAttribute('aria-label', it.full || it.label); }
+      root.append(b);
+    });
+    const els = $$('.anyof-item', root), sum = $('.sum', bar);
+    const isSel = el => el.getAttribute('aria-selected') === 'true';
+    const setSel = (el, v) => el.setAttribute('aria-selected', v);
+    const state = () => els.map(isSel);
+    let paint = null, anchor = 0;
+
+    function update(announce = true) {
+      const s = state(), n = s.filter(Boolean).length;
+      const txt = cfg.summary(s, n);
+      sum.textContent = txt;
+      for (const b of $$('button', bar)) {
+        if (b.dataset.act === 'all') b.hidden = n === els.length;
+        else b.hidden = n === 0;
+      }
+      if (announce) log(cfg.log, `${cfg.name}: ${txt}`);
+    }
+    function focusItem(i) {
+      els.forEach((el, j) => el.tabIndex = j === i ? 0 : -1);
+      els[i].focus();
+    }
+    function paintTo(i) {
+      const lo = Math.min(paint.start, i), hi = Math.max(paint.start, i);
+      els.forEach((el, j) => setSel(el, j >= lo && j <= hi ? paint.value : paint.before[j]));
+      paint.last = i;
+      update(false);
+    }
+
+    root.addEventListener('pointerdown', e => {
+      const el = e.target.closest('.anyof-item');
+      if (e.button !== 0 || !el) return;
+      e.preventDefault();
+      root.setPointerCapture(e.pointerId);
+      const i = els.indexOf(el);
+      paint = { id: e.pointerId, start: i, value: !isSel(el), before: state(), last: i };
+      anchor = i;
+      focusItem(i);
+      paintTo(i);
+    });
+    root.addEventListener('pointermove', e => {
+      if (!paint || e.pointerId !== paint.id) return;
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.anyof-item');
+      if (!el || !root.contains(el)) return;
+      const i = els.indexOf(el);
+      if (i !== paint.last) paintTo(i);
+    });
+    const end = e => {
+      if (!paint || e.pointerId !== paint.id) return;
+      if (e.type === 'pointercancel') els.forEach((el, j) => setSel(el, paint.before[j]));
+      paint = null;
+      update();
+    };
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+
+    root.addEventListener('keydown', e => {
+      const i = els.indexOf(document.activeElement);
+      if (i < 0) return;
+      const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+      if (dir) {
+        e.preventDefault();
+        const j = clamp(i + dir, 0, els.length - 1);
+        if (e.shiftKey && j !== i) { setSel(els[j], isSel(els[anchor])); update(); }
+        else if (!e.shiftKey) anchor = j;
+        focusItem(j);
+      } else if (isActivate(e)) {
+        e.preventDefault();
+        if (e.repeat) return;
+        setSel(els[i], !isSel(els[i]));
+        anchor = i;
+        update();
+      } else if (e.key.toLowerCase() === 'a' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        els.forEach(el => setSel(el, true));
+        update();
+      }
+    });
+
+    bar.addEventListener('click', e => {
+      const act = e.target.closest('button')?.dataset.act;
+      if (!act) return;
+      const n = state().filter(Boolean).length;
+      if (act === 'all') { els.forEach(el => setSel(el, true)); update(); return; }
+      els.forEach(el => setSel(el, false));
+      update(act === 'clear');
+      if (act !== 'clear') log(cfg.log, `${cfg.name}: ${act === 'archive' ? 'Archived' : 'Deleted'} ${n} ${n === 1 ? 'file' : 'files'} (pretend)`);
+    });
+    update(false);
+  }
+
+  /* ================= wire up the ootb side ================= */
+  setupAction($('#action-send'), {
+    log: 'log-action',
+    main: { label: 'Send', busy: 'Sending…', done: 'Sent' },
+    sides: {
+      top: { busy: 'Scheduling…', done: 'Scheduled' },
+      right: { busy: 'Sending…', done: 'Sent and archived' },
+      left: { busy: 'Saving…', done: 'Draft saved' },
+    },
+  });
+  setupHold($('#action-delete'), { log: 'log-action', label: 'Delete project', hint: 'Hold to delete', done: 'Deleted' });
+
+  setupLevel($('#level-light'), { log: 'log-level', name: 'Night light', lastOn: 60 });
+  setupLevel($('#level-notify'), { log: 'log-level', name: 'Notifications', lastOn: 2, stops: ['Off', 'Mentions', 'Everything'] });
+
+  const DENSITY = [
+    'Compact: the most rows on screen, tighter text.',
+    'Comfortable: balanced spacing for everyday use.',
+    'Spacious: fewer rows, larger text, easier touch targets.',
+  ];
+  setupOneOf($('#oneof-density'), {
+    log: 'log-oneof', name: 'Density', initial: 1,
+    show(i, previewing) {
+      $('#oneof-desc').textContent = DENSITY[i];
+      $('#oneof-sample').dataset.density = i;
+      const tag = $('#oneof-tag');
+      tag.textContent = previewing ? 'Preview, not saved yet' : 'Current';
+      tag.classList.toggle('preview', previewing);
+    },
+  });
+
+  const COUNTRIES = ['Argentina', 'Australia', 'Austria', 'Bangladesh', 'Belgium', 'Brazil', 'Canada', 'Chile', 'China', 'Colombia', 'Czechia', 'Denmark', 'Egypt', 'Finland', 'France', 'Germany', 'Ghana', 'Greece', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Ireland', 'Israel', 'Italy', 'Japan', 'Kenya', 'Malaysia', 'Mexico', 'Morocco', 'Nepal', 'Netherlands', 'New Zealand', 'Nigeria', 'Norway', 'Pakistan', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Romania', 'Singapore', 'South Africa', 'South Korea', 'Spain', 'Sri Lanka', 'Sweden', 'Switzerland', 'Thailand', 'Turkey', 'Ukraine', 'United Arab Emirates', 'United Kingdom', 'United States', 'Vietnam'];
+  setupRoller($('#roller'), { log: 'log-oneof', name: 'Country', items: COUNTRIES, initial: 'Germany' });
+
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  setupAnyOf($('#anyof-days'), $('#anyof-days-bar'), {
+    log: 'log-anyof', name: 'Repeat on',
+    items: DAYS.map(d => ({ label: d.slice(0, 3), full: d })),
+    summary(s, n) {
+      if (n === 0) return 'Never. Drag across days to pick several.';
+      if (n === 7) return 'Every day';
+      const key = s.map(v => v ? 1 : 0).join('');
+      if (key === '1111100') return 'Every weekday';
+      if (key === '0000011') return 'Weekends';
+      return DAYS.filter((_, i) => s[i]).map(d => d.slice(0, 3)).join(', ');
+    },
+  });
+  setupAnyOf($('#anyof-files'), $('#anyof-files-bar'), {
+    log: 'log-anyof', name: 'Files',
+    items: [
+      { label: 'Roadmap 2027.pdf', meta: '2.1 MB' },
+      { label: 'Budget draft.xlsx', meta: '480 KB' },
+      { label: 'Team photo.jpg', meta: '5.6 MB' },
+      { label: 'Interview notes.docx', meta: '96 KB' },
+      { label: 'Logo concepts.fig', meta: '12 MB' },
+      { label: 'Release checklist.md', meta: '4 KB' },
+    ],
+    summary: (s, n) => n === 0 ? 'Nothing selected. Drag down the list to pick several.' : `${n} of ${s.length} selected`,
+  });
+
+  /* ================= today's controls (for comparison only) ================= */
+  const oldMenu = $('#old-menu');
+  $('#old-send').addEventListener('click', () => log('log-action', 'Today: Sent'));
+  $('#old-more').addEventListener('click', () => { oldMenu.hidden = !oldMenu.hidden; });
+  oldMenu.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    oldMenu.hidden = true;
+    log('log-action', `Today: ${b.textContent}`);
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.old-split')) oldMenu.hidden = true; });
+  const dialog = $('#old-dialog');
+  $('#old-delete').addEventListener('click', () => dialog.showModal());
+  $('#old-cancel').addEventListener('click', () => dialog.close());
+  $('#old-confirm').addEventListener('click', () => { dialog.close(); log('log-action', 'Today: Deleted'); });
+
+  $('#old-light').addEventListener('change', e => log('log-level', `Today: Night light ${e.target.checked ? 'on' : 'off'}`));
+  $('#old-light-range').addEventListener('change', e => log('log-level', `Today: Strength ${e.target.value}%`));
+  $('#old-notify').addEventListener('change', e => log('log-level', `Today: Notifications ${e.target.value}`));
+  $('#old-density').addEventListener('change', e => log('log-oneof', `Today: Density ${e.target.parentElement.textContent.trim()}`));
+  const oldCountry = $('#old-country');
+  for (const c of COUNTRIES) oldCountry.add(new Option(c, c, false, c === 'Germany'));
+  oldCountry.addEventListener('change', () => log('log-oneof', `Today: Country ${oldCountry.value}`));
+  const oldDays = $('#old-days');
+  for (const d of DAYS) {
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="checkbox"> ${d}`;
+    oldDays.append(l);
+  }
+  oldDays.addEventListener('change', () => log('log-anyof', `Today: ${$$('input:checked', oldDays).length} days ticked`));
+})();
+</script>
+</body>
+</html>
