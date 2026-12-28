@@ -1,7 +1,7 @@
 {
   "name": "ootb",
   "version": "0.1.0",
-  "description": "React controls that rethink the standard ones, starting with When: a date and time picker.",
+  "description": "React controls for actions, choices, switches, text and dates.",
   "type": "module",
   "files": [
     "dist"

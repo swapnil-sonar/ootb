@@ -1,13 +1,51 @@
 # ootb
 
-React controls that rethink the standard ones. The first is **When**, a date and time picker.
+Six React 19 controls. Import `ootb/style.css` once. See the [demo](demo/main.tsx) for working examples.
+
+```tsx
+import { Action, AnyOf, Field, OneOf, Switch, When } from 'ootb';
+import 'ootb/style.css';
+```
+
+## Action
+
+```tsx
+<Action label="Send" onAction={send} onUndo={undoSend}
+  edges={{ top: { label: 'Schedule', onAction: schedule } }} />
+<Action hold label="Delete" onAction={remove} />
+```
+
+Hover or slide toward an edge (`top`, `right`, `bottom`, `left`), or use arrows and Enter. Each action accepts sync or async callbacks, `busy` and `done` labels, and optional four-second undo. Use `hold` instead of edges to require a 1.1-second press.
+
+## OneOf and AnyOf
+
+Use unique strings for `options`. `OneOf` takes a string; `AnyOf` takes an array.
+
+```tsx
+<OneOf label="Density" options={sizes} value={size} onChange={setSize}
+  preview={(item, pending) => pending ? `Preview: ${item}` : item} />
+<OneOf roller label="Country" options={countries} value={country} onChange={setCountry} />
+<AnyOf label="Days" options={days} value={selected} onChange={setSelected} />
+```
+
+- **OneOf:** hover or slide to preview. For longer lists, `roller` supports typing, scrolling and dragging. Enter or blur commits; Escape cancels.
+- **AnyOf:** drag to select or clear a range, or use Space and Shift+arrows. Use `vertical` for lists, `renderOption` for custom rows, and `summary` and `actions` for the selection bar.
+
+## Switch and Field
+
+```tsx
+<Switch label="Quiet mode" off="Ring" on="Mute" value={quiet} onChange={setQuiet}
+  durations={[{ label: 'For an hour', ms: 3600000 }]} />
+<Field kind="email" label="Email" value={email} onChange={setEmail} />
+```
+
+- **Switch:** optional durations accept milliseconds or a function returning milliseconds. Expiry calls `onChange(false)` while mounted.
+- **Field:** `email` suggests fixes; Enter applies one. `card` groups 16 digits and checks the Luhn checksum locally. `onChange` receives the formatted string. A checksum does not verify a payment.
 
 ## When
 
 ```tsx
 import { useState } from 'react';
-import { When } from 'ootb';
-import 'ootb/style.css';
 
 function Example() {
   const [value, setValue] = useState(new Date());
@@ -33,9 +71,9 @@ How it works:
   - <kbd>Enter</kbd> opens the picker and <kbd>Esc</kbd> closes it.
   - Inside the calendar, the arrow keys move between days.
 
-### Theming
+## Theming
 
-The default theme is dark. To change colours, override these CSS variables: `--ootb-bg`, `--ootb-shade`, `--ootb-surface`, `--ootb-line`, `--ootb-text`, `--ootb-muted`, `--ootb-accent`, `--ootb-accent-soft`, `--ootb-ink`, `--ootb-ok`, `--ootb-danger`.
+Override the [theme variables](src/style.css) on a parent, e.g. `--ootb-accent: #84caff`.
 
 ## Development
 
