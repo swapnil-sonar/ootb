@@ -1,6 +1,6 @@
 # ootb
 
-Six React 19 controls. Import `ootb/style.css` once. See the [demo](demo/main.tsx) for working examples.
+Six React 19 controls. Import `ootb/style.css` once. **[Try them online](https://swapnil-sonar.github.io/ootb/)**, or read the [demo source](demo/main.tsx).
 
 ```tsx
 import { Action, AnyOf, Field, OneOf, Switch, When } from 'ootb';
@@ -82,6 +82,7 @@ npm install
 npm run dev     # demo at http://localhost:5173
 npm test
 npm run build   # dist/: ootb.js, ootb.css, type declarations
+npm run build:demo  # site/: the online demo, deployed to GitHub Pages on push to main
 ```
 
 The HTML design mockups the controls come from are in [mockups/](mockups/).

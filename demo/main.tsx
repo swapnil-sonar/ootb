@@ -1,6 +1,8 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Action, AnyOf, Field, OneOf, Switch, When } from '../src/lib';
+import { Action, AnyOf, Field, OneOf, Switch, When } from '../src';
+import '../src/style.css';
+import '../src/when/when.css';
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const countries = ['Australia', 'Brazil', 'Canada', 'France', 'Germany', 'India', 'Indonesia', 'Japan', 'Spain', 'United Kingdom'];
@@ -45,6 +47,7 @@ function Demo() {
   return (
     <>
       <h1>ootb</h1>
+      <p>React controls you can try below. <a href="https://github.com/swapnil-sonar/ootb">Source and docs</a></p>
       <Actions />
       <section>
         <h2>OneOf</h2>
