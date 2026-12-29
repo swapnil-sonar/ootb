@@ -117,7 +117,19 @@
   & progress { position: absolute; width: 100%; height: 4px; bottom: 0; accent-color: var(--feedback, var(--ootb-accent)); }
 }
 
+/* Icon */
+.ootb-icon {
+  width: 1em; height: 1em; flex: none; vertical-align: -.125em; overflow: visible; transition: rotate .2s;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  &:not([data-plain]) [data-accent] { stroke: var(--ootb-accent); }
+  & [data-draw] path { animation: ootb-draw .4s ease-out; }
+  & [data-slash] { stroke-dasharray: 1 2; stroke-dashoffset: 1.5; transition: stroke-dashoffset .25s; }
+  &[data-off] [data-slash] { stroke-dashoffset: 0; }
+}
+@keyframes ootb-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .ootb-icon, .ootb-icon * { animation: none; transition: none; }
   .ootb-row button, .ootb-many button { transition: none; }
   .ootb-action[data-phase="busy"] .ootb-main::before { animation: none; }
 }

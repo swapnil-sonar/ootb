@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { Action, AnyOf, Field, OneOf, Switch } from './index';
+import { Action, AnyOf, Field, Icon, OneOf, Switch } from './index';
 
 afterEach(() => vi.useRealTimers());
 
@@ -118,4 +118,28 @@ it('formats pasted digits and updates the checksum after an edit', async () => {
   expect(screen.getByText('Checksum passed.')).toBeTruthy();
   await user.keyboard('{Backspace}1');
   expect(input.getAttribute('aria-invalid')).toBe('true');
+});
+
+it('redraws an icon only when its name changes', () => {
+  const { container, rerender } = render(<Icon name="menu" label="Menu" />);
+  const shape = () => container.querySelector('g')!;
+  const first = shape();
+  expect(screen.getByRole('img', { name: 'Menu' })).toBeTruthy();
+  rerender(<Icon name="menu" label="Open menu" />);
+  expect(shape()).toBe(first);
+  expect(first.hasAttribute('data-draw')).toBe(false);
+  rerender(<Icon name="close" />);
+  expect(shape()).not.toBe(first);
+  expect(shape().hasAttribute('data-draw')).toBe(true);
+  expect(container.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
+});
+
+it('strikes icons through, each behind its own mask', () => {
+  const { container } = render(<><Icon name="bell" /><Icon name="mic" off={false} /><Icon name="eye" off /></>);
+  const [bell, mic, eye] = [...container.querySelectorAll('svg')];
+  const masked = (svg: Element) => svg.querySelector('g')!.getAttribute('mask') === `url(#${svg.querySelector('mask')!.id})`;
+  expect(bell.querySelector('mask, [data-slash]')).toBeNull();
+  expect([mic.hasAttribute('data-off'), eye.hasAttribute('data-off')]).toEqual([false, true]);
+  expect(masked(mic) && masked(eye)).toBe(true);
+  expect(mic.querySelector('mask')!.id).not.toBe(eye.querySelector('mask')!.id);
 });

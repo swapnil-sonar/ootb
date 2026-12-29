@@ -1,9 +1,9 @@
 # ootb
 
-Six React 19 controls. Import `ootb/style.css` once. **[Try them online](https://swapnil-sonar.github.io/ootb/)**, or read the [demo source](demo/main.tsx).
+Six React 19 controls and an icon set. Import `ootb/style.css` once. **[Try them online](https://swapnil-sonar.github.io/ootb/)**, or read the [demo source](demo/main.tsx).
 
 ```tsx
-import { Action, AnyOf, Field, OneOf, Switch, When } from 'ootb';
+import { Action, AnyOf, Field, Icon, OneOf, Switch, When } from 'ootb';
 import 'ootb/style.css';
 ```
 
@@ -70,6 +70,20 @@ How it works:
   - <kbd>PgUp</kbd> <kbd>PgDn</kbd> jump a week or an hour.
   - <kbd>Enter</kbd> opens the picker and <kbd>Esc</kbd> closes it.
   - Inside the calendar, the arrow keys move between days.
+
+## Icon
+
+```tsx
+<Icon name="bell" off={muted} label={muted ? 'Muted' : 'Notifications on'} />
+<Icon name={open ? 'close' : 'menu'} />
+<Icon name="chevron" turn={open ? 1 : 0} />
+```
+
+36 two-tone icons, exported as `iconNames`: check, close, plus, minus, chevron, arrow, menu, more, play, pause, search, settings, home, user, bell, mail, calendar, clock, card, lock, eye, mic, heart, star, link, copy, edit, trash, archive, send, download, undo, info, alert, sun, moon.
+
+- **State:** changing `name` redraws the icon, `off` strikes any icon through, and `turn` rotates it by quarter turns. Pass `off` as a boolean, not `undefined`, to animate it.
+- **Look:** size follows `font-size` and colour follows `color`. The second tone is `--ootb-accent`; `plain` uses one colour, for icons on a coloured background.
+- **Accessibility:** `label` names the icon. Without it the icon is hidden from assistive technology. Other props go to the `<svg>`.
 
 ## Theming
 

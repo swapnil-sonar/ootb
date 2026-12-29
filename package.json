@@ -1,7 +1,7 @@
 {
   "name": "ootb",
   "version": "0.1.0",
-  "description": "React controls for actions, choices, switches, text and dates.",
+  "description": "React controls for actions, choices, switches, text and dates, with an icon set.",
   "type": "module",
   "files": [
     "dist"

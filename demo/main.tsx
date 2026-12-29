@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Action, AnyOf, Field, OneOf, Switch, When } from '../src';
+import { Action, AnyOf, Field, Icon, iconNames, OneOf, Switch, When } from '../src';
 import '../src/style.css';
 import '../src/when/when.css';
 
@@ -29,6 +29,30 @@ function Actions() {
         <Action hold {...command('Delete project', 'Deleted')} />
       </div>
       <p role="status">{result}</p>
+    </section>
+  );
+}
+
+function Icons() {
+  const [on, setOn] = useState(false);
+  const [off, setOff] = useState<string[]>([]);
+  return (
+    <section>
+      <h2>Icon</h2>
+      <p>Click an icon to strike it through. The four in the button redraw or turn with its state.</p>
+      <div className="icons">
+        {iconNames.map(name => (
+          <button key={name} type="button" aria-pressed={off.includes(name)}
+            onClick={() => setOff(off.includes(name) ? off.filter(n => n !== name) : [...off, name])}>
+            <Icon name={name} off={off.includes(name)} />{name}
+          </button>
+        ))}
+      </div>
+      <button type="button" className="ootb-chip states" aria-pressed={on} onClick={() => setOn(!on)}>
+        <Icon plain name={on ? 'close' : 'menu'} /><Icon plain name={on ? 'pause' : 'play'} />
+        <Icon plain name={on ? 'moon' : 'sun'} /><Icon plain name="chevron" turn={on ? 1 : 0} />
+        Change state
+      </button>
     </section>
   );
 }
@@ -90,6 +114,7 @@ function Demo() {
         <When label="Meeting starts" value={value} onChange={setValue} />
         <p>onChange: {value.toString()}</p>
       </section>
+      <Icons />
     </>
   );
 }
